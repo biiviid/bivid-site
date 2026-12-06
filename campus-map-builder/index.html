@@ -25,14 +25,11 @@
         <h1 id="intro-title">Build a <br>campus map.</h1>
         <p>Get the blank builder from GitHub. Place buildings and outdoor assets, add a searchable directory, and export your map for the viewer.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/biiviid/bulsu-sarm-map">Get builder on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="https://github.com/biiviid/campus-map-builder">Get builder on GitHub <span aria-hidden="true">↗</span></a>
           <a class="button secondary" href="#quick-start">Quick start</a>
         </div>
       </div>
-      <figure class="example overview">
-        <img src="./assets/bulsu-sarm-overview.webp" width="1360" height="850" alt="Isometric overview of the BulSU Sarm campus with buildings, paths, and outdoor seating">
-        <figcaption><strong>BulSU Sarm v0.1</strong><span>Example screenshot</span></figcaption>
-      </figure>
+      <div class="example overview"><h2>One map file, many integrations.</h2><p>Share your scene JSON with a developer or coding agent. The public repository documents the compiler, viewer, search and floor highlighting.</p></div>
     </section>
 
     <section id="quick-start" class="guide-section walkthrough" aria-labelledby="quick-start-title">
@@ -40,8 +37,8 @@
         <h2 id="quick-start-title">Use the builder</h2>
         <ol class="steps">
           <li>
-            <h3>Get the starter from GitHub</h3>
-            <p>Go to the <a href="https://github.com/biiviid/bulsu-sarm-map">repository</a>. Fork and clone it, or choose <strong>Code → Download ZIP</strong> and unzip it. In your local copy, open <code>starter/builder/index.html</code>.</p>
+            <h3>Get the builder from GitHub</h3>
+            <p>Go to the <a href="https://github.com/biiviid/campus-map-builder">repository</a>. Fork and clone it, or choose <strong>Code → Download ZIP</strong> and unzip it. In your local copy, open <code>builder/index.html</code>.</p>
           </li>
           <li>
             <h3>Lay out the campus</h3>
@@ -53,20 +50,17 @@
           </li>
           <li>
             <h3>Save the scene</h3>
-            <p>Click <strong>Copy map JSON</strong> and save it as <code>campus.scene.json</code>. To continue with a file later, paste its contents into <strong>JSON</strong> and click <strong>Import JSON</strong>.</p>
+            <p>Click <strong>Download scene JSON</strong> to save <code>campus.scene.json</code>. To continue with a file later, paste its contents into <strong>JSON</strong> and click <strong>Import JSON</strong>.</p>
           </li>
         </ol>
         <p class="storage-note"><strong>Set current as default</strong> saves the scene in this browser. Keep the JSON file to share it or reopen it elsewhere.</p>
       </div>
-      <figure class="example floor-example">
-        <img src="./assets/bulsu-sarm-floor.webp" width="1360" height="850" loading="lazy" alt="Second-floor highlight on a building in the BulSU Sarm example map">
-        <figcaption><strong>Floor highlight</strong><span>Example screenshot</span></figcaption>
-      </figure>
+      <div class="example floor-example"><h3>Portable scene JSON</h3><p>Keep map data separate from the application that displays it. See the <a href="https://github.com/biiviid/campus-map-builder/blob/main/AGENTS.md">agent integration instructions</a>.</p></div>
     </section>
 
     <section id="integration" class="guide-section" aria-labelledby="integration-title">
       <h2 id="integration-title">Add it to your project</h2>
-      <p class="section-intro">In your copy of the <a href="https://github.com/biiviid/bulsu-sarm-map">GitHub repository</a>, use the <code>starter/</code> folder. It includes a blank builder, viewer source, and the commands to turn your scene export into a shareable viewer.</p>
+      <p class="section-intro">In your copy of the <a href="https://github.com/biiviid/campus-map-builder">GitHub repository</a>, use the repository root. It includes a blank builder, viewer source, and the commands to turn your scene export into a shareable viewer.</p>
       <div class="integration-grid">
         <article class="integration-card" aria-labelledby="builder-title">
           <h3 id="builder-title">Install the builder</h3>
@@ -78,7 +72,7 @@
         </article>
         <article class="integration-card" aria-labelledby="viewer-title">
           <h3 id="viewer-title">Publish the viewer</h3>
-          <p>Replace <code>viewer/campus.scene.json</code> with your export. Run both commands from the starter folder with Node.js.</p>
+          <p>Replace <code>viewer/campus.scene.json</code> with your export. Run both commands from the repository root with Node.js.</p>
           <pre><code>node viewer/build-map.cjs
 node viewer/bundle-web.cjs</code></pre>
           <p>Share the resulting <code>viewer/index.html</code> or embed it with an iframe. The file carries your map data, so it can also be opened offline.</p>
