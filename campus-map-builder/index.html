@@ -13,6 +13,8 @@
     <div class="container header-inner">
       <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true"></span>Campus Map Builder</a>
       <nav aria-label="Guide sections">
+        <a href="./builder/">Launch builder</a>
+        <a href="./example/">Live example</a>
         <a href="#quick-start">Quick start</a>
         <a href="#integration">Integration</a>
       </nav>
@@ -23,10 +25,11 @@
     <section class="intro" aria-labelledby="intro-title">
       <div class="intro-copy">
         <h1 id="intro-title">Build a <br>campus map.</h1>
-        <p>Get the blank builder from GitHub. Place buildings and outdoor assets, add a searchable directory, and export your map for the viewer.</p>
+        <p>Create a campus map right in your browser. Add buildings, scenery and searchable destinations, then download a portable JSON file to share or integrate.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/biiviid/campus-map-builder">Get builder on GitHub <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#quick-start">Quick start</a>
+          <a class="button primary" href="./builder/">Launch builder <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="./example/">Explore live example</a>
+          <a class="button secondary" href="https://github.com/biiviid/campus-map-builder">GitHub &amp; documentation</a>
         </div>
       </div>
       <figure class="example overview">
@@ -40,8 +43,8 @@
         <h2 id="quick-start-title">Use the builder</h2>
         <ol class="steps">
           <li>
-            <h3>Get the builder from GitHub</h3>
-            <p>Go to the <a href="https://github.com/biiviid/campus-map-builder">repository</a>. Fork and clone it, or choose <strong>Code → Download ZIP</strong> and unzip it. In your local copy, open <code>builder/index.html</code>.</p>
+            <h3>Open the live editor</h3>
+            <p><a href="./builder/">Launch the builder</a> without installing anything. Start with a blank map or load the fictional example from Getting started. For offline use, download the <a href="https://github.com/biiviid/campus-map-builder">GitHub repository</a> and open <code>builder/index.html</code>.</p>
           </li>
           <li>
             <h3>Lay out the campus</h3>
@@ -53,7 +56,7 @@
           </li>
           <li>
             <h3>Save the scene</h3>
-            <p>Click <strong>Download scene JSON</strong> to save <code>campus.scene.json</code>. To continue with a file later, paste its contents into <strong>JSON</strong> and click <strong>Import JSON</strong>.</p>
+            <p>Click <strong>Download scene JSON</strong> to save <code>campus.scene.json</code>. To continue later, open or drop the JSON file in the editor. Share the file and the GitHub repository link with a developer or coding agent.</p>
           </li>
         </ol>
         <p class="storage-note"><strong>Set current as default</strong> saves the scene in this browser. Keep the JSON file to share it or reopen it elsewhere.</p>
@@ -64,9 +67,15 @@
       </figure>
     </section>
 
+    <section class="guide-section" aria-labelledby="example-title" style="padding-bottom:clamp(36px,6vw,76px)">
+      <h2 id="example-title">Try a working map</h2>
+      <p class="section-intro">Explore a fictional campus with three buildings, search for Reading Room or Robotics Lab, and rotate or highlight floors. Download its scene and open it in the builder to see how the data works.</p>
+      <div class="actions"><a class="button primary" href="./example/">Open interactive example</a><a class="button secondary" href="./example/campus.scene.json" download>Download example JSON</a></div>
+    </section>
+
     <section id="integration" class="guide-section" aria-labelledby="integration-title">
       <h2 id="integration-title">Add it to your project</h2>
-      <p class="section-intro">In your copy of the <a href="https://github.com/biiviid/campus-map-builder">GitHub repository</a>, use the repository root. It includes a blank builder, viewer source, and the commands to turn your scene export into a shareable viewer.</p>
+      <p class="section-intro">Send the scene JSON and the <a href="https://github.com/biiviid/campus-map-builder">GitHub repository</a> to whoever will integrate it. It includes the reference viewer, compiler, <a href="https://github.com/biiviid/campus-map-builder/blob/main/docs/integration.md">integration guide</a>, <a href="https://github.com/biiviid/campus-map-builder/blob/main/schema/scene-v2.schema.json">scene schema</a> and <a href="https://github.com/biiviid/campus-map-builder/blob/main/AGENTS.md">coding agent instructions</a>.</p>
       <div class="integration-grid">
         <article class="integration-card" aria-labelledby="builder-title">
           <h3 id="builder-title">Install the builder</h3>
@@ -78,8 +87,8 @@
         </article>
         <article class="integration-card" aria-labelledby="viewer-title">
           <h3 id="viewer-title">Publish the viewer</h3>
-          <p>Replace <code>viewer/campus.scene.json</code> with your export. Run both commands from the repository root with Node.js.</p>
-          <pre><code>node viewer/build-map.cjs
+          <p>With Node.js 22 or newer, run from the repository root, passing the path to your exported scene.</p>
+          <pre><code>node viewer/build-map.cjs "/path/to/campus.scene.json"
 node viewer/bundle-web.cjs</code></pre>
           <p>Share the resulting <code>viewer/index.html</code> or embed it with an iframe. The file carries your map data, so it can also be opened offline.</p>
         </article>

@@ -1,0 +1,186 @@
+{
+  "version": 2,
+  "projection": {
+    "ox": 164,
+    "oy": 325,
+    "s": 0.92,
+    "xx": 0.88,
+    "xy": -0.62,
+    "yx": 0.27,
+    "yy": 0.43,
+    "zs": 1
+  },
+  "buildings": [
+    {
+      "id": "library",
+      "name": "Example Library",
+      "type": "modern",
+      "rotation": 0,
+      "x": 0,
+      "y": 0,
+      "width": 92,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 5
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "desk",
+          "kind": "room",
+          "name": "Help Desk",
+          "level": 1
+        },
+        {
+          "id": "reading",
+          "kind": "room",
+          "name": "Reading Room",
+          "level": 2
+        },
+        {
+          "id": "archive",
+          "kind": "room",
+          "name": "Archives",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "Science Hall",
+      "type": "gabled",
+      "rotation": 0,
+      "x": 120,
+      "y": 0,
+      "width": 94,
+      "depth": 50,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 5
+        },
+        {
+          "level": 2,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "lab",
+          "kind": "room",
+          "name": "Robotics Lab",
+          "level": 2
+        },
+        {
+          "id": "studio",
+          "kind": "room",
+          "name": "Science Studio",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "commons",
+      "name": "Student Commons",
+      "type": "modern",
+      "rotation": 0,
+      "x": 120,
+      "y": 110,
+      "width": 84,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "club",
+          "kind": "room",
+          "name": "Club Room",
+          "level": 1
+        }
+      ]
+    }
+  ],
+  "structures": [],
+  "areas": [
+    {
+      "id": "quad",
+      "name": "Garden Quad",
+      "x": 0,
+      "y": 110,
+      "width": 86,
+      "depth": 48
+    }
+  ],
+  "roads": [
+    {
+      "id": "road-main",
+      "x": -10,
+      "y": 70,
+      "width": 238,
+      "depth": 16
+    }
+  ],
+  "trees": [
+    {
+      "id": "tree-a",
+      "x": 14,
+      "y": 120,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-b",
+      "x": 65,
+      "y": 142,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-c",
+      "x": 210,
+      "y": 101,
+      "scale": 1,
+      "rotation": 0
+    }
+  ],
+  "gates": [],
+  "props": [
+    {
+      "id": "bench-a",
+      "type": "bench",
+      "x": 40,
+      "y": 135,
+      "rotation": 0,
+      "length": 18
+    }
+  ]
+}

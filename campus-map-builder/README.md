@@ -1,5 +1,5 @@
-# Campus Map Builder Guide
+# Campus Map Builder website
 
-The guide on [bivid.site](https://bivid.site/campus-map-builder/) introduces the builder and explains how to add the builder and viewer to another project.
+[Live editor](https://bivid.site/campus-map-builder/builder/) · [Interactive example](https://bivid.site/campus-map-builder/example/) · [Toolkit source](https://github.com/biiviid/campus-map-builder)
 
-Get the blank editor and viewer source from the [GitHub repository](https://github.com/biiviid/campus-map-builder). Fork and clone the repository, or choose **Code → Download ZIP**. In your copy, open `builder/index.html`. The [integration instructions](https://github.com/biiviid/campus-map-builder/blob/main/README.md) cover creating a scene and building a viewer for it.
+The public toolkit repository is the source of truth. The files in builder/ and example/ are deployed copies of builder/index.html and examples/{index.html,viewer.html,campus.scene.json} from that repository. When the toolkit is updated, copy those files here together. The license is included alongside them. The BulSU screenshots are illustrative only; the interactive example is fictional.
