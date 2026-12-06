@@ -1,0 +1,23 @@
+name: Capture actual demo campus
+on:
+  push:
+    branches: [launchpad-demo-capture]
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/capture-launchpad-demo.cjs
+      - run: python -m pip install pillow && python scripts/compose-launchpad-demo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launchpad-new-campus
+          path: launchpad-capture/
