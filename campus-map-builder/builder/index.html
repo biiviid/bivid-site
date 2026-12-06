@@ -6657,12 +6657,7 @@ function wireEvents() {
       state.pan = null;
       document.body.classList.remove("panning");
       try { svg.releasePointerCapture(pan.pointerId); } catch (err) { /* ignore */ }
-      if (e.type === "pointerup" && !pan.moved &&
-          (state.selectedScenery || state.selectedStructureId)) {
-        state.selectedScenery = null;
-        state.selectedStructureId = null;
-        renderAll();
-      }
+      if (clearSelectionOnCanvasRelease(pan, e.type)) renderAll();
       return;
     }
     if (!state.drag) return;
@@ -6722,7 +6717,7 @@ function wireEvents() {
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (state.placeMode) cancelPlacement();
-    else if (state.targetKey || state.floorHighlight) { clearTarget(); renderAll(); }
+    else if (!state.drag && !state.pan && clearSelection()) { renderAll(); }
   });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Delete" && e.key !== "Backspace") return;
@@ -6786,6 +6781,26 @@ function runSelfTests() {
     }
     return scene;
   };
+  test("background click clears every object selection and destination highlight", () => {
+    const selections = [
+      {selectedId:"building-1",directoryEdit:{buildingId:"building-1"},floorHighlight:{buildingId:"building-1",level:1}},
+      {selectedStructureId:"pavilion-1",highlightStructureId:"pavilion-1",targetKey:"structure/pavilion-1"},
+      ...["area","road","tree","gate","prop"].map(kind => ({selectedScenery:{kind,id:"test"},targetKey:"place/test"}))
+    ];
+    for (const selected of selections) {
+      const selection = {...selected};
+      const before = JSON.stringify(selection);
+      assert(!clearSelectionOnCanvasRelease({moved:true},"pointerup",selection));
+      assertSame(JSON.stringify(selection),before);
+      assert(!clearSelectionOnCanvasRelease({moved:false},"pointercancel",selection));
+      assertSame(JSON.stringify(selection),before);
+      assert(clearSelectionOnCanvasRelease({moved:false},"pointerup",selection));
+      for (const key of ["selectedId","selectedStructureId","selectedScenery","directoryEdit","targetKey","floorHighlight","highlightStructureId"]) {
+        assertSame(selection[key],null,key);
+      }
+      assert(!clearSelection(selection));
+    }
+  });
   test("the builder starts with an empty portable scene", () => {
     const scene = parseSceneText(EMPTY_SCENE_JSON);
     assert(["buildings","structures","areas","roads","trees","gates","props"].every((key) => scene[key].length === 0));
@@ -7077,10 +7092,28 @@ function highlightFloor(b, level) {
   renderAll();
 }
 
-function clearTarget() {
-  state.targetKey = null;
-  state.floorHighlight = null;
-  state.highlightStructureId = null;
+function clearTarget(selection = state) {
+  selection.targetKey = null;
+  selection.floorHighlight = null;
+  selection.highlightStructureId = null;
+}
+
+// Selection and destination highlights have one consistent reset path.
+function clearSelection(selection = state) {
+  const changed = Boolean(selection.selectedId || selection.selectedStructureId ||
+    selection.selectedScenery || selection.directoryEdit || selection.targetKey ||
+    selection.floorHighlight || selection.highlightStructureId);
+  selection.selectedId = null;
+  selection.selectedStructureId = null;
+  selection.selectedScenery = null;
+  selection.directoryEdit = null;
+  clearTarget(selection);
+  return changed;
+}
+
+// A click on the background clears focus; a pan or cancellation does not.
+function clearSelectionOnCanvasRelease(pan, eventType, selection = state) {
+  return eventType === "pointerup" && !pan.moved && clearSelection(selection);
 }
 
 function keepTargetInView([x,y]) {
