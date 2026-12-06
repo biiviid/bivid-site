@@ -85,7 +85,24 @@
     height:100%;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;
     background:var(--surface-card);border-left:1px solid var(--wall-light);
   }
-  .panel-head{padding:22px 24px 16px;border-bottom:1px solid var(--wall-light)}
+  .panel-head{padding:16px 18px 10px;border-bottom:1px solid var(--wall-light)}
+  .editor-toolbar,.selection-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .workspace-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px;padding:3px;background:var(--surface);border-radius:9px}
+  .workspace-nav button{border:0;background:transparent;border-radius:6px;padding:9px 4px;font-size:12px;font-weight:700;min-width:0}
+  .workspace-nav button[aria-pressed=true]{background:var(--surface-card);color:var(--primary);box-shadow:0 1px 3px #0002}
+  .workspace-nav button:focus-visible{outline:2px solid var(--primary)}
+  .workspace{display:flex;flex-direction:column;gap:12px;min-width:0}
+  [hidden]{display:none!important}
+  .workspace .card{border-radius:14px;box-shadow:none;padding:13px}
+  .workspace .btn{border-radius:8px;box-shadow:none;min-height:34px}
+  .workspace .btn:active{transform:none}
+  .editor-toolbar .btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+  #json-status:empty{display:none}
+  .advanced-geometry{border-top:1px solid var(--wall-light);padding-top:10px;margin-top:10px}
+  .advanced-geometry summary{font-size:13px;font-weight:700;cursor:pointer;margin-bottom:8px}
+  .selection-tools{margin:0}
+  #scenery-properties .fields{margin-top:8px}
+  #btn-cancel-placement{margin-top:10px}
   .eyebrow{font:700 12px/14px var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--on-surface-muted)}
   .panel-head h1{margin:4px 0 0;font:800 30px/34px var(--font-headline);letter-spacing:-.03em}
   .panel-head p{margin:6px 0 0;font:400 13px/18px var(--font-body);color:var(--on-surface-muted)}
@@ -276,68 +293,43 @@
   <aside class="panel" aria-label="Campus map editor">
     <header class="panel-head">
       <h1>Campus Map Builder</h1>
-      <p>Create a schematic campus, add named destinations, and share a portable scene file.</p>
+      <div class="editor-toolbar" role="group" aria-label="Map history and export">
+        <button type="button" class="btn btn-secondary btn-small" id="btn-undo" disabled title="Undo (Ctrl/Cmd+Z)">Undo</button>
+        <button type="button" class="btn btn-secondary btn-small" id="btn-redo" disabled title="Redo (Ctrl/Cmd+Shift+Z)">Redo</button>
+        <button type="button" class="btn btn-primary btn-small" id="btn-save-top">Download JSON</button>
+      </div>
+      <p class="status" id="json-status" role="status" aria-live="polite"></p>
+      <nav class="workspace-nav" aria-label="Editor workspace">
+        <button type="button" data-workspace="build" aria-pressed="true">Build</button>
+        <button type="button" data-workspace="properties" aria-pressed="false">Properties</button>
+        <button type="button" data-workspace="find" aria-pressed="false">Find</button>
+        <button type="button" data-workspace="files" aria-pressed="false">Files</button>
+      </nav>
     </header>
     <div class="panel-body">
-      <details class="card tool-group" id="quick-start" open>
-        <summary>Getting started</summary>
-        <ol class="quick-steps"><li>Add a building in Map tools, then click it to edit its name, dimensions and floors.</li><li>Add room names under Building destinations; use Scenery for roads and outdoor assets.</li><li>Search a destination to check its floor, then download the scene JSON to share it.</li></ol>
-        <div class="json-actions">
-          <button type="button" class="btn btn-primary btn-small" id="btn-example">Load fictional example</button>
-          <button type="button" class="btn btn-secondary btn-small" id="btn-open-file">Open scene file</button>
-          <button type="button" class="btn btn-secondary btn-small" id="btn-new">New blank map</button>
-          <button type="button" class="btn btn-secondary btn-small" id="btn-save-top">Download scene JSON</button>
-        </div>
-        <input id="scene-file" type="file" accept=".json,application/json" hidden>
-        <p id="drop-zone" class="hint scene-drop" aria-live="polite">Drop a scene JSON file here, or choose Open scene file.</p>
-        <p class="hint">Files stay in your browser. <a href="https://github.com/biiviid/campus-map-builder#i-received-a-map-file-how-do-i-use-it" target="_blank" rel="noopener noreferrer">Integration instructions</a></p>
-      </details>
-      <section class="card" aria-label="Destinations">
-        <div class="card-head"><h2>Destinations</h2><span class="eyebrow" id="places-count"></span></div>
-        <div class="field place-search"><label for="place-search">Find a room or place</label>
-          <input id="place-search" type="search" placeholder="Room 204, printing, or clinic" autocomplete="off"></div>
-        <div class="destination-list" id="place-list"></div>
-      </section>
-      <details class="card tool-group" open><summary>Map tools</summary>
+      <div class="workspace" data-workspace-panel="build">
+        <p class="muted">Add objects to your map. Select any object to edit its properties.</p>
+        <div class="json-actions"><button type="button" class="btn btn-secondary btn-small" id="btn-example">Load fictional example</button></div>
+              <details class="card tool-group" open><summary>Buildings &amp; structures</summary>
       <div class="actions">
-        <button type="button" class="btn btn-primary" id="btn-add">Add campus</button>
-        <button type="button" class="btn btn-secondary" id="btn-add-gabled">Add gabled</button>
-        <button type="button" class="btn btn-secondary" id="btn-add-guard-house">Add guard house</button>
-        <button type="button" class="btn btn-secondary" id="btn-add-modern">Add modern</button>
-        <button type="button" class="btn btn-secondary" id="btn-add-court">Add court</button>
-        <button type="button" class="btn btn-secondary" id="btn-add-stage">Add stage</button>
-        <button type="button" class="btn btn-secondary" id="btn-add-round-pavilion">Add round pavilion</button>
-        <button type="button" class="btn btn-secondary" id="btn-add-square-pavilion">Add square pavilion</button>
-        <button type="button" class="btn btn-secondary" id="btn-add-platform">Add platform</button>
-        <button type="button" class="btn btn-secondary" id="btn-set-default"
-          title="Save the current arrangement as the scene used on startup and by Reset to default scene">Set current as default</button>
-        <button type="button" class="btn btn-secondary" id="btn-reset"
-          title="Restore the saved default scene">Reset to default scene</button>
-      </div>
-      <p class="status" id="default-status" role="status" aria-live="polite"></p>
-      </details>
+        <button type="button" class="btn btn-primary" id="btn-add">Campus building</button>
+        <button type="button" class="btn btn-secondary" id="btn-add-gabled">Gabled building</button>
+        <button type="button" class="btn btn-secondary" id="btn-add-guard-house">Guard house</button>
+        <button type="button" class="btn btn-secondary" id="btn-add-modern">Modern building</button>
+        <button type="button" class="btn btn-secondary" id="btn-add-court">Court</button>
+        <button type="button" class="btn btn-secondary" id="btn-add-stage">Stage</button>
+        <button type="button" class="btn btn-secondary" id="btn-add-round-pavilion">Round pavilion</button>
+        <button type="button" class="btn btn-secondary" id="btn-add-square-pavilion">Square pavilion</button>
+        <button type="button" class="btn btn-secondary" id="btn-add-platform">Platform</button>
 
-      <section id="inspector" aria-label="Building inspector"></section>
-      <section class="card" aria-label="Bathrooms">
-        <div class="card-head"><h2>Bathrooms</h2><span class="eyebrow" id="bathrooms-count"></span></div>
-        <div class="destination-list" id="bathroom-list"></div>
-      </section>
-      <section class="card" aria-label="Scenery">
-        <div class="card-head"><h2>Scenery</h2><span class="eyebrow" id="scenery-selected"></span></div>
-        <div class="scenery-actions">
+      </div>
+      </details>
+        <details class="card tool-group" open><summary>Roads &amp; scenery</summary>
+                  <div class="scenery-actions">
           <button type="button" class="btn btn-secondary btn-small" id="btn-add-road">Add road</button>
           <button type="button" class="btn btn-secondary btn-small" id="btn-add-tree">Add tree</button>
           <button type="button" class="btn btn-secondary btn-small" id="btn-add-gate">Add gate</button>
           <button type="button" class="btn btn-secondary btn-small" id="btn-add-area">Add area</button>
-        </div>
-        <div class="fields" id="area-fields" hidden>
-          <div class="field wide"><label for="area-name">Area name</label>
-            <input id="area-name" type="text" maxlength="60"></div>
-          <div class="field"><label for="area-width">Width</label>
-            <input id="area-width" type="number" min="2" step="2"></div>
-          <div class="field"><label for="area-depth">Depth</label>
-            <input id="area-depth" type="number" min="2" step="2"></div>
-          <div class="wide"><button type="button" class="btn btn-secondary btn-small" id="btn-remove-area">Remove area</button></div>
         </div>
         <div class="asset-divider">Small assets</div>
         <div class="scenery-actions asset-actions">
@@ -360,7 +352,33 @@
           <button type="button" class="btn btn-secondary btn-small" id="btn-add-car"
             title="Add a parked car">Car</button>
         </div>
-        <div class="fields" id="road-fields">
+
+          <p class="hint">Choose an asset, then click the map to place it. Escape cancels placement.</p>
+        </details>
+        <details class="card tool-group" id="quick-start"><summary>How to use</summary>
+          <ol class="quick-steps"><li>Add buildings or outdoor assets in Build.</li><li>Click an object to edit its Properties. Drag to move it; click the background to deselect.</li><li>Add room names in Building destinations, then use Find to check their floors.</li><li>Download JSON to share the map. Open a saved file in Files.</li></ol>
+          <p class="hint"><a href="https://github.com/biiviid/campus-map-builder#i-received-a-map-file-how-do-i-use-it" target="_blank" rel="noopener noreferrer">Integration instructions</a></p>
+        </details>
+      </div>
+      <div class="workspace" data-workspace-panel="properties" hidden>
+        <div class="selection-tools" id="selection-tools" hidden>
+          <button type="button" class="btn btn-secondary btn-small" id="btn-deselect">Deselect</button>
+          <button type="button" class="btn btn-secondary btn-small" id="btn-remove-selection">Delete object</button>
+        </div>
+        <section id="inspector" aria-label="Object inspector"></section>
+        <section class="card" id="scenery-properties" aria-label="Scenery properties" hidden>
+          <div class="card-head"><h2 id="scenery-properties-title">Asset properties</h2><span class="eyebrow" id="scenery-selected"></span></div>
+                  <div class="fields" id="area-fields" hidden>
+          <div class="field wide"><label for="area-name">Area name</label>
+            <input id="area-name" type="text" maxlength="60"></div>
+          <div class="field"><label for="area-width">Width</label>
+            <input id="area-width" type="number" min="2" step="2"></div>
+          <div class="field"><label for="area-depth">Depth</label>
+            <input id="area-depth" type="number" min="2" step="2"></div>
+          <div class="wide"><button type="button" class="btn btn-secondary btn-small" id="btn-remove-area">Remove area</button></div>
+        </div>
+
+                  <div class="fields" id="road-fields">
           <div class="field"><label for="road-width">Road width</label>
             <input id="road-width" type="number" min="2" step="2" value="16"></div>
           <div class="field"><label for="road-length">Road length</label>
@@ -425,18 +443,44 @@
           </div>
         </div>
         <p class="hint" id="scenery-hint">Click a road, tree, gate, car or small asset to edit it, or add one. Roads attach to the edge you click and snap to the 2-unit grid.</p>
-      </section>
 
-      <section class="card" aria-label="View options">
+          <button type="button" class="btn btn-secondary btn-small" id="btn-cancel-placement" hidden>Cancel placement</button>
+        </section>
+      </div>
+      <div class="workspace" data-workspace-panel="find" hidden>
+        <p class="muted">Search places, check floor highlights and browse bathrooms.</p>
+              <section class="card" aria-label="Destinations">
+        <div class="card-head"><h2>Destinations</h2><span class="eyebrow" id="places-count"></span></div>
+        <div class="field place-search"><label for="place-search">Find a room or place</label>
+          <input id="place-search" type="search" placeholder="Room 204, printing, or clinic" autocomplete="off"></div>
+        <div class="destination-list" id="place-list"></div>
+      </section>
+              <section class="card" aria-label="Bathrooms">
+        <div class="card-head"><h2>Bathrooms</h2><span class="eyebrow" id="bathrooms-count"></span></div>
+        <div class="destination-list" id="bathroom-list"></div>
+      </section>
+              <section class="card" aria-label="View options">
         <div class="card-head"><h2>View</h2></div>
         <div class="check-row">
           <input type="checkbox" id="opt-labels" checked>
       <label for="opt-labels">Show map labels</label>
         </div>
       </section>
-
-      <section class="card" aria-label="JSON data">
-        <div class="card-head"><h2>JSON</h2></div>
+      </div>
+      <div class="workspace" data-workspace-panel="files" hidden>
+        <section class="card" aria-label="Map files">
+          <div class="card-head"><h2>Map files</h2></div>
+          <div class="json-actions">          <button type="button" class="btn btn-secondary btn-small" id="btn-open-file">Open scene file</button>
+          <button type="button" class="btn btn-secondary btn-small" id="btn-new">New blank map</button></div>
+                  <input id="scene-file" type="file" accept=".json,application/json" hidden>
+        <p id="drop-zone" class="hint scene-drop" aria-live="polite">Drop a scene JSON file here, or choose Open scene file.</p>
+          <p class="hint">Files are processed in your browser. Download the map to keep a portable backup.</p>
+        </section>
+        <details class="card tool-group"><summary>Browser-local default</summary><div class="actions">        <button type="button" class="btn btn-secondary" id="btn-set-default"
+          title="Save the current arrangement as the scene used on startup and by Reset to default scene">Set current as default</button>
+        <button type="button" class="btn btn-secondary" id="btn-reset"
+          title="Restore the saved default scene">Reset to default scene</button></div><p class="status" id="default-status" role="status" aria-live="polite"></p></details>
+        <details class="card tool-group"><summary>Raw JSON</summary>
         <div class="json-actions">
           <button type="button" class="btn btn-secondary btn-small" id="btn-export">Export JSON</button>
           <button type="button" class="btn btn-secondary btn-small" id="btn-copy">Copy map JSON</button>
@@ -445,8 +489,9 @@
         </div>
         <textarea id="json-io" spellcheck="false" aria-label="Exported or imported scene JSON" placeholder="Export the scene, or paste JSON here to import."></textarea>
         <p class="hint">Share the downloaded JSON and the public repository link. Browser-local defaults are not file backups.</p>
-        <p class="status" id="json-status" role="status" aria-live="polite"></p>
-      </section>
+        
+      </details>
+      </div>
     </div>
     <footer class="panel-foot" id="self-tests" aria-live="polite">Self-tests: running…</footer>
   </aside>
@@ -4565,6 +4610,7 @@ const initialScene = makeDefaultScene();
 const initialBuildingId = initialScene.buildings.length ? initialScene.buildings[0].id : null;
 
 const state = {
+  workspace: "build",
   scene: initialScene,
   selectedId: initialBuildingId,
   selectedStructureId: null,
@@ -5134,7 +5180,6 @@ function renderInspector() {
   host.innerHTML = '<section class="card" aria-label="Selected building"><div class="card-head"><h2 id="f-title">' +
     esc(buildingName(b)) + '</h2><span class="badge">' + esc(b.id) + '</span></div><div class="fields">' +
     '<div class="field wide"><label for="f-name">Name</label><input id="f-name" value="' + esc(b.name) + '"></div>' +
-    '<div class="field"><label for="f-id">ID</label><input id="f-id" value="' + esc(b.id) + '"></div>' +
     '<div class="field"><label for="f-type">Type</label><select id="f-type">' + BUILDING_TYPES.map((type) =>
       '<option value="' + type + '"' + (type === b.type ? " selected" : "") + '>' + BUILDING_TYPE_LABELS[type] + '</option>').join("") + '</select></div>' +
     '<div class="field"><label for="f-facing">Facing</label><select id="f-facing">' + cardinalOptions(b.rotation) + '</select></div>' +
@@ -5145,14 +5190,16 @@ function renderInspector() {
     '" step="1" value="' + b.floors.length + '"></div>' +
     '<div class="field"><label for="f-basements">Basement floors</label><input type="number" id="f-basements" min="0" max="' + MAX_FLOORS +
     '" step="1" value="' + b.basementCount + '"></div>' +
-    numberField("x","X") + numberField("y","Y") + numberField("width","Width",8) + numberField("depth","Depth",6) +
-    numberField("floorHeight","Floor height",5) +
+    numberField("width","Width",8) + numberField("depth","Depth",6) + '</div>' +
+    '<details class="advanced-geometry"><summary>Advanced geometry</summary><div class="fields">' +
+    '<div class="field"><label for="f-id">ID</label><input id="f-id" value="' + esc(b.id) + '"></div>' +
+    numberField("x","X") + numberField("y","Y") + numberField("floorHeight","Floor height",5) +
     (campus ? numberField("towerWidth","Tower width",1) + numberField("wingWidth","Wing width",1) +
       '<div class="field"><label for="f-tower-side">Tower side</label><select id="f-tower-side">' +
       '<option value="left"' + (b.towerSide === "left" ? " selected" : "") + '>Left</option><option value="right"' +
       (b.towerSide === "right" ? " selected" : "") + '>Right</option></select></div>' +
       '<div class="field"><label for="f-arch-count">Arch count</label><input id="f-arch-count" type="number" min="1" step="1" placeholder="Auto" value="' + (b.archCount ?? "") + '"></div>' : '') +
-    '</div><p class="hint warning" id="overlap-warning" hidden></p>' + gabledFloorExteriorFields(b) + directoryInspector(b) + '</section>';
+    '</div>' + gabledFloorExteriorFields(b) + '</details><p class="hint warning" id="overlap-warning" hidden></p>' + directoryInspector(b) + '</section>';
   const field = (id) => host.querySelector("#f-" + id);
   field("name").addEventListener("input", (event) => {
     b.name = event.target.value;
@@ -5620,6 +5667,28 @@ function renderPlaceList() {
   document.getElementById("bathrooms-count").textContent = String(bathrooms.length);
 }
 
+function setWorkspace(workspace, cancelActivePlacement = true) {
+  if (!["build","properties","find","files"].includes(workspace)) return;
+  if (cancelActivePlacement && workspace !== "properties") cancelPlacement();
+  state.workspace = workspace;
+  updateWorkspaceUI();
+}
+
+function updateWorkspaceUI() {
+  for (const button of document.querySelectorAll("[data-workspace]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.workspace === state.workspace));
+  }
+  for (const panel of document.querySelectorAll("[data-workspace-panel]")) {
+    panel.hidden = panel.dataset.workspacePanel !== state.workspace;
+  }
+  const hasSelection = !!(state.selectedId || state.selectedStructureId || state.selectedScenery);
+  document.getElementById("selection-tools").hidden = !hasSelection || !!state.placeMode;
+  document.getElementById("inspector").hidden = !!state.selectedScenery || !!state.placeMode;
+  document.getElementById("scenery-properties").hidden = !state.selectedScenery && !state.placeMode;
+  document.getElementById("scenery-properties-title").textContent = state.placeMode ? "Place asset" : "Asset properties";
+  document.getElementById("btn-cancel-placement").hidden = !state.placeMode;
+}
+
 function renderAll() {
   if (state.targetKey && !targetLocation()) clearTarget();
   if (state.floorHighlight) {
@@ -5630,6 +5699,7 @@ function renderAll() {
   renderInspector();
   renderPlaceList();
   updateSceneryUI();
+  updateWorkspaceUI();
 }
 
 function addBuilding(type) {
@@ -5648,6 +5718,7 @@ function addBuilding(type) {
   state.highlightStructureId = null;
   const status = document.getElementById("json-status");
   if (status && status.textContent === NO_FREE_SPACE_MESSAGE) setJsonStatus("", "");
+  setWorkspace("properties", false);
   renderAll();
 }
 
@@ -5666,6 +5737,7 @@ function addStructure(type) {
   state.highlightStructureId = null;
   const status = document.getElementById("json-status");
   if (status && status.textContent === NO_FREE_SPACE_MESSAGE) setJsonStatus("", "");
+  setWorkspace("properties", false);
   renderAll();
 }
 
@@ -5703,8 +5775,7 @@ function updateSceneryUI() {
   const treeFields = document.getElementById("tree-fields");
   const gateFields = document.getElementById("gate-fields");
   const propFields = document.getElementById("prop-fields");
-  const showRoadFields = !tree && !gate && !prop && !area &&
-    (state.placeMode === null || state.placeMode === "road");
+  const showRoadFields = !!road || state.placeMode === "road";
   const showTreeFields = !!tree || state.placeMode === "tree";
   const showGateFields = !!gate || state.placeMode === "gate";
   const showPropFields = !!prop || isPropType(state.placeMode);
@@ -5807,19 +5878,16 @@ function updateSceneryUI() {
 function setPlaceMode(kind) {
   const next = state.placeMode === kind ? null : kind;
   state.placeMode = next;
-  if (next && (state.selectedScenery || state.selectedStructureId)) {
-    state.selectedScenery = null;
-    state.selectedStructureId = null;
-    renderAll();
-  } else {
-    updateSceneryUI();
-  }
+  if (next) clearSelection();
+  setWorkspace(next ? "properties" : "build", false);
+  renderAll();
 }
 
 function cancelPlacement() {
   if (!state.placeMode) return;
   state.placeMode = null;
   updateSceneryUI();
+  updateWorkspaceUI();
 }
 
 function snapToGrid(v) {
@@ -5849,10 +5917,10 @@ function placeSceneryAt(worldX, worldY) {
     state.selectedId = null;
   } else if (kind === "tree") {
     if (!Array.isArray(state.scene.trees)) state.scene.trees = [];
-    state.scene.trees.push(makeTree({
-      id: uniqueSceneryId(state.scene, "tree"),
-      x, y, scale: 1, rotation: state.treeRotation
-    }));
+    const tree = makeTree({id: uniqueSceneryId(state.scene, "tree"), x, y, scale: 1, rotation: state.treeRotation});
+    state.scene.trees.push(tree);
+    state.selectedScenery = {kind:"tree", id:tree.id};
+    state.selectedId = null;
   } else if (kind === "gate") {
     if (!Array.isArray(state.scene.gates)) state.scene.gates = [];
     const gate = makeGate({
@@ -5903,6 +5971,7 @@ function placeSceneryAt(worldX, worldY) {
   }
 
   state.placeMode = null;
+  setWorkspace("properties", false);
   renderAll();
 }
 
@@ -6033,12 +6102,14 @@ function importJson() {
     state.scene = next;
     state.jsonSceneText = serializeScene(next);
     document.getElementById("json-io").value = state.jsonSceneText;
-    state.selectedId = next.buildings.length ? next.buildings[0].id : null;
+    state.selectedId = null;
     state.selectedStructureId = null;
     state.selectedScenery = null;
     state.highlightStructureId = null;
     resetViewState();
+    setWorkspace("build", false);
     renderAll();
+    recordSceneHistory();
     const overlaps = sceneOverlapNames(next);
     setJsonStatus("Imported " + next.buildings.length + " buildings, " +
       next.structures.length + " structures, " + next.roads.length + " roads, " +
@@ -6081,6 +6152,7 @@ function selectBuilding(id) {
   state.selectedId = id;
   state.selectedStructureId = null;
   state.selectedScenery = null;
+  setWorkspace("properties", false);
   renderAll();
 }
 
@@ -6092,6 +6164,7 @@ function selectStructure(id) {
   state.selectedStructureId = id;
   state.selectedId = null;
   state.selectedScenery = null;
+  setWorkspace("properties", false);
   renderAll();
 }
 
@@ -6121,6 +6194,7 @@ function selectScenery(kind, id) {
     const prop = currentSelectedProp();
     if (prop) state.propRotation = normalizeRotation(prop.rotation);
   }
+  setWorkspace("properties", false);
   renderAll();
 }
 
@@ -6136,7 +6210,7 @@ function removeSelectedScenery() {
   const index = list.findIndex((item) => item.id === selected.id);
   if (index < 0) return false;
   list.splice(index, 1);
-  state.selectedScenery = null;
+  clearSelection();
   renderAll();
   return true;
 }
@@ -6331,6 +6405,11 @@ function beginViewPan(svg, e) {
 }
 
 function wireEvents() {
+  for (const button of document.querySelectorAll("[data-workspace]")) button.addEventListener("click", () => setWorkspace(button.dataset.workspace));
+  document.getElementById("btn-deselect").addEventListener("click", () => { if (clearSelection()) renderAll(); });
+  document.getElementById("btn-remove-selection").addEventListener("click", () => deleteSelectedObject());
+  document.getElementById("btn-cancel-placement").addEventListener("click", () => { cancelPlacement(); setWorkspace("build", false); });
+  wireSceneHistory();
   const fileInput = document.getElementById("scene-file");
   const dropZone = document.getElementById("drop-zone");
   document.getElementById("btn-open-file").addEventListener("click", () => fileInput.click());
@@ -6716,7 +6795,7 @@ function wireEvents() {
   document.getElementById("btn-clear-target").addEventListener("click", () => { clearTarget(); renderAll(); });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (state.placeMode) cancelPlacement();
+    if (state.placeMode) { cancelPlacement(); setWorkspace("build", false); }
     else if (!state.drag && !state.pan && clearSelection()) { renderAll(); }
   });
   document.addEventListener("keydown", (e) => {
@@ -6726,35 +6805,99 @@ function wireEvents() {
     const tag = t && t.tagName ? t.tagName.toLowerCase() : "";
     if (tag === "input" || tag === "textarea" || tag === "select" || (t && t.isContentEditable)) return;
 
+    if (deleteSelectedObject()) e.preventDefault();
+  });
+}
+
+function deleteSelectedObject() {
     if (state.selectedStructureId) {
       const index = (state.scene.structures || [])
         .findIndex((structure) => structure.id === state.selectedStructureId);
       if (index >= 0) {
-        e.preventDefault();
         state.scene.structures.splice(index, 1);
-        if (state.highlightStructureId === state.selectedStructureId) {
-          state.highlightStructureId = null;
-        }
-        state.selectedStructureId = null;
+        clearSelection();
         renderAll();
-        return;
+        return true;
       }
     }
 
-    if (removeSelectedScenery()) {
-      e.preventDefault();
-      return;
-    }
-
-    if (!state.selectedId) return;
-    const id = state.selectedId;
-    const idx = state.scene.buildings.findIndex((b) => b.id === id);
-    if (idx < 0) return;
-    e.preventDefault();
+    if (removeSelectedScenery()) return true;
+    if (!state.selectedId) return false;
+    const idx = state.scene.buildings.findIndex((b) => b.id === state.selectedId);
+    if (idx < 0) return false;
     state.scene.buildings.splice(idx, 1);
-    clearTarget();
-    state.selectedId = null;
+    clearSelection();
     renderAll();
+    return true;
+}
+
+// In-memory history stores scene snapshots only, never view, search, or local storage settings.
+const sceneHistory = {undo:[],redo:[],current:null,group:null,lastInput:0};
+function initializeSceneHistory() {
+  sceneHistory.current = JSON.stringify(state.scene);
+  updateHistoryButtons();
+}
+function updateHistoryButtons() {
+  document.getElementById("btn-undo").disabled = !sceneHistory.undo.length || !!state.drag;
+  document.getElementById("btn-redo").disabled = !sceneHistory.redo.length || !!state.drag;
+}
+function recordSceneHistory(group = null) {
+  if (sceneHistory.current === null || state.drag || state.pan) return false;
+  const next = JSON.stringify(state.scene);
+  if (next === sceneHistory.current) {
+    if (!group) sceneHistory.group = null;
+    return false;
+  }
+  const now = Date.now();
+  if (!group || sceneHistory.group !== group || now - sceneHistory.lastInput > 1000) {
+    sceneHistory.undo.push(sceneHistory.current);
+    if (sceneHistory.undo.length > 50) sceneHistory.undo.shift();
+  }
+  sceneHistory.current = next;
+  sceneHistory.redo.length = 0;
+  sceneHistory.group = group;
+  sceneHistory.lastInput = now;
+  updateHistoryButtons();
+  return true;
+}
+function restoreHistoryScene(snapshot) {
+  const scene = JSON.parse(snapshot);
+  const projectionChanged = JSON.stringify(scene.projection) !== JSON.stringify(state.scene.projection);
+  cancelPlacement();
+  clearSelection();
+  state.scene = scene;
+  sceneHistory.current = snapshot;
+  sceneHistory.group = null;
+  state.jsonSceneText = "";
+  document.getElementById("json-io").value = "";
+  if (projectionChanged) resetViewState();
+  renderAll();
+  updateHistoryButtons();
+}
+function stepSceneHistory(direction) {
+  if (state.drag || state.pan) return;
+  recordSceneHistory();
+  const from = direction === "undo" ? sceneHistory.undo : sceneHistory.redo;
+  const to = direction === "undo" ? sceneHistory.redo : sceneHistory.undo;
+  if (!from.length) return;
+  to.push(sceneHistory.current);
+  restoreHistoryScene(from.pop());
+  setJsonStatus(direction === "undo" ? "Undone." : "Redone.", "ok");
+}
+function wireSceneHistory() {
+  document.getElementById("btn-undo").addEventListener("click", () => stepSceneHistory("undo"));
+  document.getElementById("btn-redo").addEventListener("click", () => stepSceneHistory("redo"));
+  document.addEventListener("input", e => recordSceneHistory(e.target.id || e.target.name || null));
+  for (const type of ["change","click","submit","pointerup","pointercancel","keyup"]) {
+    document.addEventListener(type, () => recordSceneHistory());
+  }
+  document.addEventListener("keydown", e => {
+    const tag = e.target?.tagName?.toLowerCase();
+    if (["input","textarea","select"].includes(tag) || e.target?.isContentEditable) return;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && ["z","y"].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+      stepSceneHistory(e.key.toLowerCase() === "y" || e.shiftKey ? "redo" : "undo");
+    }
   });
 }
 
@@ -6860,6 +7003,7 @@ function showSelfTests(results) {
 
 function init() {
   wireEvents();
+  initializeSceneHistory();
   updateSceneryUI();
   resetViewState();
   renderAll();
@@ -7218,7 +7362,7 @@ function directoryInspector(b) {
     '<button class="btn btn-secondary btn-small" id="dir-cancel" type="button">Cancel</button>' +
     (item ? '<button class="btn btn-secondary btn-small" id="dir-delete" type="button">Remove</button>' : '') + '</div></form>';
   return '<div class="asset-divider">Highlight a floor</div><div class="room-grid">' + floorButtons + '</div>' +
-    '<details class="directory-editor"' + (edit ? ' open' : '') + '><summary>Building destinations</summary>' +
+    '<details class="directory-editor" open><summary>Building destinations</summary>' +
     '<div class="field"><label for="dir-select">Edit a destination</label><select id="dir-select"><option value="">Choose a destination</option>' +
     choices + '</select></div><button class="btn btn-secondary btn-small" type="button" id="dir-add">Add destination</button>' + fields + '</details>';
 }
