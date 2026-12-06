@@ -48,8 +48,8 @@ h3 { font-size: 1.09rem; line-height: 1.3; letter-spacing: -.015em; }
 .steps li { padding-inline-start: 10px; margin-bottom: 18px; }
 .steps li::marker { font-weight: 800; color: var(--accent); }
 .steps p, .integration-card p, .section-intro, .data-guide p { margin-top: 6px; color: var(--muted); }
-.note { font-size: .92rem; padding: 9px 13px; border-left: 3px solid var(--accent); background: #edece7; }
-.note strong, .steps strong { color: var(--ink); }
+.storage-note { font-size: .92rem; color: var(--muted); }
+.storage-note strong, .steps strong { color: var(--ink); }
 .section-intro { max-width: 66ch; margin-top: 14px; }
 .integration-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
 .integration-card { min-width: 0; padding: clamp(15px, 2.3vw, 26px); border: 1px solid var(--line); border-radius: 10px; background: #fff; }
