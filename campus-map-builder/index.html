@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how to build a campus map, export it, and add the builder or viewer to your own project.">
+  <title>Campus Map Builder Guide</title>
+  <link rel="stylesheet" href="./assets/guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to instructions</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true"></span>Campus Map Builder</a>
+      <nav aria-label="Guide sections">
+        <a href="#quick-start">Quick start</a>
+        <a href="#integration">Integration</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <h1 id="intro-title">Build a <br>campus map.</h1>
+        <p>Start with a blank scene. Place buildings and outdoor assets, add a searchable directory, and export your map for the viewer.</p>
+        <div class="actions">
+          <a class="button primary" href="./builder/index.html">Open builder <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="./campus-map-starter.zip" download>Download starter kit</a>
+        </div>
+      </div>
+      <figure class="example overview">
+        <img src="./assets/bulsu-sarm-overview.webp" width="1360" height="850" alt="Isometric overview of the BulSU Sarm campus with buildings, paths, and outdoor seating">
+        <figcaption><strong>BulSU Sarm v0.1</strong><span>Example screenshot</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="quick-start" class="guide-section walkthrough" aria-labelledby="quick-start-title">
+      <div>
+        <h2 id="quick-start-title">Use the builder</h2>
+        <ol class="steps">
+          <li>
+            <h3>Lay out the campus</h3>
+            <p>Open <strong>Map tools</strong> to add buildings. Select a building to adjust its size, facing, or floor count. Use <strong>Scenery</strong> to add roads, areas, and outdoor assets.</p>
+          </li>
+          <li>
+            <h3>Build the directory</h3>
+            <p>Open <strong>Building destinations</strong> in the inspector. Add a room, bathroom, or stall and assign it to a floor. Search for it to check the highlight before exporting.</p>
+          </li>
+          <li>
+            <h3>Save the scene</h3>
+            <p>Click <strong>Copy map JSON</strong> and save it as <code>campus.scene.json</code>. To continue with a file later, paste its contents into <strong>JSON</strong> and click <strong>Import JSON</strong>.</p>
+          </li>
+        </ol>
+        <p class="note"><strong>Set current as default</strong> saves the scene in this browser. Keep the JSON file to share it or reopen it elsewhere.</p>
+      </div>
+      <figure class="example floor-example">
+        <img src="./assets/bulsu-sarm-floor.webp" width="1360" height="850" loading="lazy" alt="Second-floor highlight on a building in the BulSU Sarm example map">
+        <figcaption><strong>Floor highlight</strong><span>Example screenshot</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="integration" class="guide-section" aria-labelledby="integration-title">
+      <h2 id="integration-title">Add it to your project</h2>
+      <p class="section-intro">Unzip the <a href="./campus-map-starter.zip" download>starter kit</a>. It includes a blank builder, viewer source, and two commands to turn your scene export into a shareable viewer.</p>
+      <div class="integration-grid">
+        <article class="integration-card" aria-labelledby="builder-title">
+          <h3 id="builder-title">Install the builder</h3>
+          <p>Copy <code>builder/index.html</code> into your website’s public files. Link to it directly or embed it on a page. Give it enough height for the map and editing panel.</p>
+          <pre><code>&lt;iframe src="./builder/index.html"
+  title="Campus map builder"
+  style="width: 100%; height: 80vh; border: 0"&gt;
+&lt;/iframe&gt;</code></pre>
+        </article>
+        <article class="integration-card" aria-labelledby="viewer-title">
+          <h3 id="viewer-title">Publish the viewer</h3>
+          <p>Replace <code>viewer/campus.scene.json</code> with your export. Run both commands from the starter folder with Node.js.</p>
+          <pre><code>node viewer/build-map.cjs
+node viewer/bundle-web.cjs</code></pre>
+          <p>Share the resulting <code>viewer/index.html</code> or embed it with an iframe. The file carries your map data, so it can also be opened offline.</p>
+        </article>
+      </div>
+      <details class="data-guide">
+        <summary>Use the data in a custom viewer</summary>
+        <p><code>viewer/campus.scene.json</code> is the editable map. The exporter produces <code>viewer/web/map.json</code> with search data and four views. Use <code>objects</code> for map items, <code>buildings</code> for floors and destinations, and <code>frames</code> for drawing and highlight geometry. See <code>viewer/web/viewer.js</code> for a working renderer.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

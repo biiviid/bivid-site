@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "projection": {
+    "ox": 164,
+    "oy": 325,
+    "s": 0.92,
+    "xx": 0.88,
+    "xy": -0.62,
+    "yx": 0.27,
+    "yy": 0.43,
+    "zs": 1
+  },
+  "buildings": [],
+  "structures": [],
+  "areas": [],
+  "roads": [],
+  "trees": [],
+  "gates": [],
+  "props": []
+}
