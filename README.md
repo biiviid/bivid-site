@@ -1,6 +1,6 @@
 # bivid.site
 
-Jerson Ombina’s portfolio and the public landing pages for Ping, CutLog, and basics. Built with static HTML/CSS/JavaScript; there is no package installation or compilation step.
+Jerson Ombina’s portfolio and the public landing pages for Ping, CutLog, basics., and Campus Map Builder. Built with static HTML/CSS/JavaScript; there is no package installation or compilation step.
 
 ## Pages
 
@@ -10,8 +10,9 @@ Jerson Ombina’s portfolio and the public landing pages for Ping, CutLog, and b
 | Ping | https://bivid.site/ping/ | https://bivid.site/ping/privacy/ | https://bivid.site/ping/terms/ |
 | CutLog | https://bivid.site/cutlog/ | https://bivid.site/cutlog/privacy/ | https://bivid.site/cutlog/terms/ |
 | basics. | https://bivid.site/basics/ | https://biiviid.github.io/basics/privacy-policy.html | https://bivid.site/basics/terms/ |
+| Campus Map Builder | https://bivid.site/campus-map-builder/ | — | — |
 
-`index.html` contains the portfolio. `ping/`, `cutlog/`, and `basics/` contain the app pages and their assets. The `*SS/` folders retain portfolio screenshots. basics.’s canonical Privacy Policy is published from its separate public repository and is linked directly from its landing page and app.
+`index.html` contains the portfolio. `ping/`, `cutlog/`, and `basics/` contain the app pages and their assets. `campus-map-builder/` contains the map builder guide, browser editor, and interactive example. The `*SS/` folders retain portfolio screenshots. basics.’s canonical Privacy Policy is published from its separate public repository and is linked directly from its landing page and app.
 
 ## Local preview
 
