@@ -10,13 +10,14 @@ Jerson Ombina’s portfolio and the public landing pages for Ping, CutLog, basic
 | Ping | https://bivid.site/ping/ | https://bivid.site/ping/privacy/ | https://bivid.site/ping/terms/ |
 | CutLog | https://bivid.site/cutlog/ | https://bivid.site/cutlog/privacy/ | https://bivid.site/cutlog/terms/ |
 | basics. | https://bivid.site/basics/ | https://biiviid.github.io/basics/privacy-policy.html | https://bivid.site/basics/terms/ |
+| bare | https://bivid.site/bare/ | — | — |
 | Campus Map Builder | https://bivid.site/campus-map-builder/ | — | — |
 
-`index.html` contains the portfolio. `ping/`, `cutlog/`, and `basics/` contain the app pages and their assets. `campus-map-builder/` contains the map builder guide, browser editor, and interactive example. The `*SS/` folders retain portfolio screenshots. basics.’s canonical Privacy Policy is published from its separate public repository and is linked directly from its landing page and app.
+`index.html` contains the portfolio. `ping/`, `cutlog/`, `basics/`, and `bare/` contain the app pages and their assets. `campus-map-builder/` contains the map builder guide, browser editor, and interactive example. The `*SS/` folders retain portfolio screenshots. basics.’s canonical Privacy Policy is published from its separate public repository and is linked directly from its landing page and app.
 
 ## Local preview
 
-From this directory, run `python3 -m http.server 8080 --bind 127.0.0.1`, then open `http://127.0.0.1:8080/`. Keep the repository root as the server root so the portfolio links and shared screenshot paths resolve correctly. Check the three app paths and legal pages before publishing changes.
+From this directory, run `python3 -m http.server 8080 --bind 127.0.0.1`, then open `http://127.0.0.1:8080/`. Keep the repository root as the server root so the portfolio links and shared screenshot paths resolve correctly. Check all app paths, including `/bare/`, and legal pages before publishing changes.
 
 ## Publishing
 
