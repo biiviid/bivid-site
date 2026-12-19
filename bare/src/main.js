@@ -8,7 +8,7 @@ import {
 } from './core.js';
 
 const palettes = {
-  'after hours': { bg: '#323437', panel: '#2c2f31', raised: '#414447', text: '#d1d0c5', muted: '#646669', accent: '#e2b714', line: '#45484a' },
+  'after hours': { bg: '#000000', panel: '#080808', raised: '#151515', text: '#f5f5f5', muted: '#858585', accent: '#ffffff', line: '#292929' },
   'paper cut': { bg: '#f2f0e9', panel: '#fbfaf6', raised: '#e9e6dc', text: '#272821', muted: '#858578', accent: '#a88a09', line: '#dfddd3' },
   'blue hour': { bg: '#18202a', panel: '#1e2835', raised: '#2b3948', text: '#dbe5ef', muted: '#8091a4', accent: '#78c9ec', line: '#34404d' },
 };
@@ -205,7 +205,7 @@ function renderCustomize() {
     <div class="subpage-head"><button class="back-button" data-view="timer">bare</button><span>settings</span><span></span></div>
     <div class="settings-wrap">
       <section class="settings-section"><div class="section-label">theme</div><div class="theme-options">${Object.keys(palettes).map((name) => `<button class="theme-option ${name === currentTheme ? 'selected' : ''}" data-theme="${name}"><i style="--swatch:${palettes[name].bg};--spark:${palettes[name].accent}"></i>${name}</button>`).join('')}</div></section>
-      <section class="settings-section"><div class="section-label">custom css</div><textarea class="css-editor" id="css-editor" spellcheck="false" placeholder=":root {\n  --accent: #e2b714;\n}"></textarea><div class="editor-actions"><span>saved on this device</span><button id="reset-css">reset</button></div></section>
+      <section class="settings-section"><div class="section-label">custom css</div><textarea class="css-editor" id="css-editor" spellcheck="false" placeholder=":root {\n  --accent: #ffffff;\n}"></textarea><div class="editor-actions"><span>saved on this device</span><button id="reset-css">reset</button></div></section>
       <section class="settings-section"><div class="section-label">setup files</div><p>themes are plain css and a small json manifest.</p><div class="file-actions"><button id="export-theme">export setup</button><button id="import-theme">import setup</button></div></section>
     </div>`;
   $('css-editor').value = customCSS;
