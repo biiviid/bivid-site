@@ -1,12 +1,324 @@
-import {makeScramble,readStore,saveStore,formatTime,bestOf,averageOf} from './core.js';
-const themes={'after hours':['#10110f','#171916','#20231e','#eeeee8','#888c80','#d4ff65'],'paper cut':['#f2f0e9','#fbfaf6','#e9e6dc','#272821','#858578','#c1ef4b'],'blue hour':['#10151d','#171e28','#202a37','#e8eef6','#8190a1','#86d5ff']};let data=readStore(),scramble=makeScramble(),state='ready',started=0,tick,hold,currentTheme=localStorage.getItem('bare.theme')||'after hours',customCSS=localStorage.getItem('bare.css')||'',view='timer';
-const app=document.querySelector('#app');app.innerHTML=`<div class="shell"><aside class="rail"><a class="brand"><span class="brand-mark">b.</span><span>bare</span></a><div class="rail-label">WORKSPACE</div><nav><button class="nav-item active" data-view="timer"><span>◷</span>Timer <kbd>T</kbd></button><button class="nav-item" data-view="sessions"><span>▤</span>Solves <i id="nav-count">0</i></button><button class="nav-item" data-view="customize"><span>◌</span>Make it yours</button></nav><div class="rail-bottom"><div class="open-card"><i class="live-dot"></i><div><b>Open by design</b><small>Your timer, your rules.</small></div><span>↗</span></div><div class="rail-foot"><i class="live-dot"></i> LOCAL · PRIVATE <span>v0.1</span></div></div></aside><main><header class="topbar"><div>workspace <i>/</i> <b id="crumb">timer</b></div><button class="help" id="help">⌘<sup>?</sup></button></header><section class="view active" id="timer"><div class="page-heading"><div><label><i class="live-dot"></i> READY WHEN YOU ARE</label><h1>Find your <em>flow.</em></h1><p>A little less between you and your next solve.</p></div><button class="session" id="session">▦ &nbsp; Session 1 &nbsp;⌄</button></div><div class="timer-card"><div class="card-head"><span>▧ &nbsp; 3×3×3 &nbsp;⌄</span><span id="hint"><kbd>space</kbd> hold to start</span><button id="refresh">⟳</button></div><div class="scramble-row"><label>SCRAMBLE <i>3×3×3</i></label><span id="scramble"></span><button id="scramble-refresh">↻</button></div><button class="timer-face" id="face"><strong id="time">0.00</strong><span id="state"><i class="pip"></i> READY</span></button><div class="timer-foot"><span><b>↵</b> press <strong>space</strong> or tap to start</span><div><button id="toggle">◫ &nbsp;scramble</button><button id="full">⛶ &nbsp;fullscreen</button></div></div></div><div class="stats"><div><label>SESSION TIME</label><b id="count">0 <small>solves</small></b></div><div><label>AVERAGE OF 5</label><b id="ao5">—</b></div><div><label>AVERAGE OF 12</label><b id="ao12">—</b></div><div class="best"><label>PERSONAL BEST</label><b id="best">—</b><i>✳</i></div></div><div class="recent-head"><div><b>Recent solves</b><small>Your latest attempts, all in one place.</small></div><button data-goto="sessions">View all <em>→</em></button></div><div id="recent" class="recent"></div></section><section class="view" id="sessions"></section><section class="view" id="customize"></section><footer><span>made for the moments in between</span><span>bare <i>·</i> built to be yours</span></footer></main></div><div id="toast" class="toast"></div><div id="modal" class="modal-wrap"><div class="modal"><button id="close">×</button><label> A FEW SHORTCUTS</label><h2>Keep your hands on the cube.</h2><p><kbd>space</kbd>Hold to start · release to stop</p><p><kbd>R</kbd>Get a fresh scramble</p><p><kbd>↑</kbd>Add a +2 to the last solve</p><p><kbd>F</kbd>Mark the last solve DNF</p><p><kbd>esc</kbd>Reset a running timer</p></div></div>`;
-const $=id=>document.getElementById(id),solves=()=>data.solves.filter(x=>!x.archived),fmt=x=>x==null?'—':formatTime(x);function theme(){const t=themes[currentTheme]||themes['after hours'],keys=['bg','panel','raised','text','muted','accent'];keys.forEach((k,i)=>document.documentElement.style.setProperty('--'+k,t[i]));let s=$('user-css');if(!s){s=document.createElement('style');s.id='user-css';document.head.append(s)}s.textContent=customCSS}
-function toast(x){$('toast').textContent=x;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2000)}function render(){let a=solves();$('nav-count').textContent=a.length;$('count').innerHTML=`${a.length} <small>${a.length===1?'solve':'solves'}</small>`;$('ao5').textContent=fmt(averageOf(a,5));$('ao12').textContent=fmt(averageOf(a,12));$('best').textContent=fmt(bestOf(a,a.length));$('scramble').textContent=scramble;$('recent').innerHTML=a.slice(0,3).map((s,i)=>`<div class="solve"><span>${String(a.length-i).padStart(2,'0')}</span><b class="${s.dnf?'dnf':''}">${s.dnf?'DNF':fmt(s.time+(s.plus2?2000:0))}${s.plus2&&!s.dnf?'<sup>+2</sup>':''}</b><small>${s.scramble}</small><time>${new Date(s.created).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</time></div>`).join('')||'<div class="empty">Your first solve is one spacebar away <em>↗</em></div>'}
-function switchView(v){view=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('crumb').textContent=v==='customize'?'make it yours':v==='sessions'?'solves':'timer';if(v==='sessions')renderSessions();if(v==='customize')renderCustomize()}
-function start(){if(state==='running')return;state='running';started=performance.now();$('face').classList.add('running');$('state').innerHTML='<i class="pip"></i> LIVE';$('state').className='live';$('hint').innerHTML='<kbd>space</kbd> to stop';tick=setInterval(()=>$('time').textContent=formatTime(performance.now()-started),20)}function stop(){if(state!=='running')return;let ms=Math.round(performance.now()-started);clearInterval(tick);state='ready';data.solves.unshift({time:ms,plus2:false,dnf:false,scramble,created:Date.now()});saveStore(data);$('time').textContent=formatTime(ms);$('state').innerHTML='<i class="pip"></i> SAVED';$('state').className='';$('face').classList.remove('running');$('hint').innerHTML='<kbd>space</kbd> hold to start';scramble=makeScramble();render();setTimeout(()=>{if(state==='ready'){$('time').textContent='0.00';$('state').innerHTML='<i class="pip"></i> READY'}},1100)}function release(){clearTimeout(hold);if(view!=='timer')return;state==='running'?stop():start()}function penalty(dnf=false){let s=solves()[0];if(!s)return toast('No solve to update yet');dnf?s.dnf=!s.dnf:s.plus2=!s.plus2;saveStore(data);render();toast(s.dnf?'Solve marked DNF':s.plus2?'2 second penalty added':'Penalty cleared')}
-function renderSessions(){let a=solves();$('sessions').innerHTML=`<div class="page-heading"><div><label><i class="live-dot"></i> YOUR CUBE, YOUR HISTORY</label><h1>Every solve <em>counts.</em></h1><p>A running record of the work you put in.</p></div><div class="actions"><button id="csv">↥ Export CSV</button><button id="clear">Clear session</button></div></div><div class="session-stats"><div><label>SOLVES</label><b>${a.length}</b></div><div><label>BEST</label><b>${fmt(bestOf(a,a.length))}</b></div><div><label>AO5</label><b>${fmt(averageOf(a,5))}</b></div><div><label>AO12</label><b>${fmt(averageOf(a,12))}</b></div></div><div class="table-head"><span>#</span><span>TIME</span><span>SCRAMBLE</span><span>WHEN</span></div>${a.map((s,i)=>`<div class="table-row"><span>${String(a.length-i).padStart(2,'0')}</span><b class="${s.dnf?'dnf':''}">${s.dnf?'DNF':fmt(s.time+(s.plus2?2000:0))}${s.plus2&&!s.dnf?'<sup>+2</sup>':''}</b><small>${s.scramble}</small><time>${new Date(s.created).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time><button data-delete="${s.created}">×</button></div>`).join('')||'<div class="empty">No solves yet. The next one is yours.</div>'}`;$('csv').onclick=csv;$('clear').onclick=()=>{if(confirm('Clear all solves in this session?')){data.solves=[];saveStore(data);render();renderSessions()}};document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{data.solves=data.solves.filter(x=>String(x.created)!==b.dataset.delete);saveStore(data);render();renderSessions()})}
-function renderCustomize(){$('customize').innerHTML=`<div class="page-heading"><div><label><i class="live-dot"></i> MAKE IT FEEL LIKE YOURS</label><h1>Your space. <em>Your setup.</em></h1><p>Start with a mood, then make the details yours.</p></div></div><div class="custom-grid"><div><div class="custom-block"><div class="block-title"><h2><i>01</i> Pick a starting point</h2><small>Three little worlds</small></div><div class="theme-grid">${Object.keys(themes).map(n=>`<button data-theme="${n}" class="theme-tile ${currentTheme===n?'selected':''}"><span class="swatch" style="--swatch:${themes[n][0]};--spark:${themes[n][5]}"><b>12.48</b></span><small>${n}</small></button>`).join('')}</div></div><div class="custom-block"><div class="block-title"><h2><i>02</i> Make the details yours</h2><small>Live CSS</small></div><p>Your CSS stays on this device until you export it.</p><textarea id="editor" placeholder="/* Try a little customization */\n:root {\n  --accent: #d4ff65;\n}"></textarea><div class="editor-foot">● CSS applies instantly <button id="reset">Reset edits</button></div></div><div class="custom-block"><div class="block-title"><h2><i>03</i> Take it with you</h2><small>Portable by design</small></div><p>Your setup is plain files. Keep it in git, tweak it in your editor, send it to a friend.</p><div class="file-card"><div>▤ &nbsp; <b>manifest.json</b><small>name + version</small></div><div>{ } &nbsp; <b>theme.css</b><small>your own style</small></div><div>↗ &nbsp; <b>assets/</b><small>fonts, wallpaper</small></div></div><button class="primary" id="export">↥ &nbsp; Export setup</button><button class="outline" id="import">↧ &nbsp; Import setup</button><input id="files" type="file" accept=".json,.css" multiple hidden></div></div><aside><label>LIVE PREVIEW <i>●</i></label><div class="preview"><div>bare <small>3×3×3 ⌄</small></div><p>R U R' U' F2 L D' B R2 U</p><strong>12.48</strong><small>● READY</small><hr>AO5 <b>14.32</b> &nbsp; BEST <b>12.48</b></div><p class="core-note"><b>✳ &nbsp;The core stays consistent.</b><br>Your timer, solves, and stats work the same across every setup.</p></aside></div>`;$('editor').value=customCSS;$('editor').oninput=e=>{customCSS=e.target.value;localStorage.setItem('bare.css',customCSS);theme()};$('reset').onclick=()=>{customCSS='';localStorage.removeItem('bare.css');theme();renderCustomize()};document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{currentTheme=b.dataset.theme;localStorage.setItem('bare.theme',currentTheme);theme();renderCustomize()});$('export').onclick=exportTheme;$('import').onclick=()=>$('files').click();$('files').onchange=importTheme}
-function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}function exportTheme(){download('manifest.json',JSON.stringify({name:`${currentTheme} setup`,version:1,compatibility:'bare >=0.1',theme:currentTheme,files:['theme.css']},null,2),'application/json');download('theme.css',customCSS||`:root {\n  --bg: ${themes[currentTheme][0]};\n  --panel: ${themes[currentTheme][1]};\n  --text: ${themes[currentTheme][3]};\n  --accent: ${themes[currentTheme][5]};\n}`,'text/css');toast('Setup files exported')}
-async function importTheme(e){for(const f of e.target.files){const t=await f.text();if(f.name.endsWith('.css'))customCSS=t;else try{const m=JSON.parse(t);if(themes[m.theme])currentTheme=m.theme}catch{return toast('Could not read manifest.json')}}localStorage.setItem('bare.theme',currentTheme);localStorage.setItem('bare.css',customCSS);theme();renderCustomize();toast('Setup imported');e.target.value=''}function csv(){let a=[['time_ms','penalty','scramble','created'],...solves().map(s=>[s.dnf?'DNF':s.time,s.dnf?'DNF':s.plus2?'+2':'',s.scramble,new Date(s.created).toISOString()])];download('bare-solves.csv',a.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv')}
-document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>switchView(b.dataset.view));document.querySelector('[data-goto]').onclick=()=>switchView('sessions');$('face').onpointerdown=e=>{if(e.button===0)hold=setTimeout(()=>{if(state==='ready')$('state').classList.add('armed')},180)};$('face').onpointerup=release;$('face').onpointerleave=()=>clearTimeout(hold);$('refresh').onclick=$('scramble-refresh').onclick=()=>{if(state!=='running'){scramble=makeScramble();render()}};$('toggle').onclick=()=>document.querySelector('.scramble-row').classList.toggle('hidden');$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.querySelector('.timer-card').requestFullscreen?.();$('help').onclick=()=>$('modal').classList.add('visible');$('close').onclick=()=>$('modal').classList.remove('visible');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('visible')};window.addEventListener('keydown',e=>{if(e.target.matches('textarea,input'))return;if(e.code==='Space'){e.preventDefault();if(!e.repeat){clearTimeout(hold);hold=setTimeout(()=>{if(state==='ready')$('state').classList.add('armed')},180)}}if(e.key.toLowerCase()==='r'&&view==='timer'){scramble=makeScramble();render()}if(e.key==='ArrowUp')penalty();if(e.key.toLowerCase()==='f')penalty(true);if(e.key==='Escape'&&state==='running'){clearInterval(tick);state='ready';$('time').textContent='0.00';$('state').innerHTML='<i class="pip"></i> READY';$('face').classList.remove('running');$('hint').innerHTML='<kbd>space</kbd> hold to start'}});window.addEventListener('keyup',e=>{if(e.code==='Space'){e.preventDefault();release()}});window.addEventListener('blur',()=>{if(state==='running')stop()});theme();render();
+import {
+  makeScramble,
+  readStore,
+  saveStore,
+  formatTime,
+  bestOf,
+  averageOf,
+} from './core.js';
+
+const palettes = {
+  'after hours': { bg: '#323437', panel: '#2c2f31', raised: '#414447', text: '#d1d0c5', muted: '#646669', accent: '#e2b714', line: '#45484a' },
+  'paper cut': { bg: '#f2f0e9', panel: '#fbfaf6', raised: '#e9e6dc', text: '#272821', muted: '#858578', accent: '#a88a09', line: '#dfddd3' },
+  'blue hour': { bg: '#18202a', panel: '#1e2835', raised: '#2b3948', text: '#dbe5ef', muted: '#8091a4', accent: '#78c9ec', line: '#34404d' },
+};
+
+let data = readStore();
+let scramble = makeScramble();
+let state = 'ready';
+let startedAt = 0;
+let ticker;
+let currentView = 'timer';
+let currentTheme = localStorage.getItem('bare.theme') || 'after hours';
+let customCSS = localStorage.getItem('bare.css') || '';
+let resetTimer;
+
+const $ = (id) => document.getElementById(id);
+const activeSolves = () => data.solves.filter((solve) => !solve.archived);
+const displayTime = (ms) => ms == null ? '—' : formatTime(ms);
+
+$('app').innerHTML = `
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="wordmark" data-view="timer" aria-label="bare home">bare</button>
+      <div class="puzzle-label">3×3×3</div>
+      <nav class="top-actions" aria-label="Timer pages">
+        <button class="nav-item" data-view="sessions">solves <span id="nav-count">0</span></button>
+        <button class="nav-item" data-view="customize">settings</button>
+        <button class="help-button" id="help" aria-label="Shortcuts">?</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="view active" id="timer">
+        <div class="playfield">
+          <div class="scramble-line">
+            <div class="scramble" id="scramble"></div>
+            <button class="quiet-button" id="scramble-refresh" aria-label="New scramble" title="New scramble (R)">⟳</button>
+          </div>
+          <button class="timer-face" id="face" aria-label="Start or stop timer">
+            <span id="time">0.00</span>
+          </button>
+          <div class="timer-message" id="timer-message"><kbd>space</kbd><span>to start</span></div>
+          <div class="timer-state" id="timer-state">ready</div>
+        </div>
+        <footer class="timer-footer">
+          <div class="stats">
+            <div><span>ao5</span><b id="ao5">—</b></div>
+            <div><span>best</span><b id="best">—</b></div>
+          </div>
+          <div class="footer-note"><span id="solve-count">0 solves</span><span>space start / stop</span><span>r new scramble</span></div>
+        </footer>
+      </section>
+      <section class="view" id="sessions"></section>
+      <section class="view" id="customize"></section>
+    </main>
+    <div class="command-wrap" id="command-wrap">
+      <div class="command-menu">
+        <button class="command-close" id="close-menu" aria-label="Close">×</button>
+        <div class="command-caption">bare / shortcuts</div>
+        <button data-command="timer"><kbd>t</kbd><span>return to timer</span></button>
+        <button data-command="sessions"><kbd>s</kbd><span>view solves</span></button>
+        <button data-command="customize"><kbd>g</kbd><span>open settings</span></button>
+        <button data-command="scramble"><kbd>r</kbd><span>new scramble</span></button>
+        <div class="command-foot"><kbd>space</kbd> start / stop <span>·</span> <kbd>esc</kbd> close</div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <input type="file" id="theme-files" accept=".json,.css,application/json,text/css" multiple hidden />
+  </div>`;
+
+function applyTheme() {
+  const colors = palettes[currentTheme] || palettes['after hours'];
+  for (const [key, value] of Object.entries(colors)) {
+    document.documentElement.style.setProperty(`--${key}`, value);
+  }
+  let style = $('user-theme');
+  if (!style) {
+    style = document.createElement('style');
+    style.id = 'user-theme';
+    document.head.appendChild(style);
+  }
+  style.textContent = customCSS;
+}
+
+function showToast(message) {
+  const toast = $('toast');
+  toast.textContent = message;
+  toast.classList.add('visible');
+  clearTimeout(showToast.timeout);
+  showToast.timeout = setTimeout(() => toast.classList.remove('visible'), 1800);
+}
+
+function setView(view) {
+  currentView = view;
+  document.querySelectorAll('.view').forEach((section) => section.classList.toggle('active', section.id === view));
+  document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === view));
+  if (view === 'sessions') renderSessions();
+  if (view === 'customize') renderCustomize();
+  $('command-wrap').classList.remove('visible');
+}
+
+function render() {
+  const solves = activeSolves();
+  $('nav-count').textContent = solves.length;
+  $('solve-count').textContent = `${solves.length} ${solves.length === 1 ? 'solve' : 'solves'}`;
+  $('ao5').textContent = displayTime(averageOf(solves, 5));
+  $('best').textContent = displayTime(bestOf(solves, solves.length));
+  $('scramble').textContent = scramble;
+}
+
+function startTimer() {
+  if (state === 'running') return;
+  state = 'running';
+  startedAt = performance.now();
+  $('face').classList.add('running');
+  $('timer-state').textContent = 'timing';
+  $('timer-message').innerHTML = '<kbd>space</kbd><span>to stop</span>';
+  ticker = setInterval(() => {
+    $('time').textContent = formatTime(performance.now() - startedAt);
+  }, 20);
+}
+
+function stopTimer() {
+  if (state !== 'running') return;
+  const time = Math.round(performance.now() - startedAt);
+  clearInterval(ticker);
+  state = 'ready';
+  data.solves.unshift({ time, plus2: false, dnf: false, scramble, created: Date.now() });
+  saveStore(data);
+  $('time').textContent = formatTime(time);
+  $('face').classList.remove('running');
+  $('timer-state').textContent = 'saved';
+  $('timer-message').innerHTML = '<kbd>space</kbd><span>to start</span>';
+  scramble = makeScramble();
+  render();
+  clearTimeout(resetTimer);
+  resetTimer = setTimeout(() => {
+    if (state === 'ready') {
+      $('time').textContent = '0.00';
+      $('timer-state').textContent = 'ready';
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  state === 'running' ? stopTimer() : startTimer();
+}
+
+function newScramble() {
+  if (state === 'running') return;
+  scramble = makeScramble();
+  $('time').textContent = '0.00';
+  $('timer-state').textContent = 'ready';
+  render();
+}
+
+function setPenalty(kind) {
+  const solve = activeSolves()[0];
+  if (!solve) return showToast('no solves yet');
+  if (kind === 'dnf') solve.dnf = !solve.dnf;
+  else solve.plus2 = !solve.plus2;
+  saveStore(data);
+  render();
+  if (currentView === 'sessions') renderSessions();
+  showToast(solve.dnf ? 'marked dnf' : solve.plus2 ? '+2 added' : 'penalty cleared');
+}
+
+function renderSessions() {
+  const solves = activeSolves();
+  $('sessions').innerHTML = `
+    <div class="subpage-head"><button class="back-button" data-view="timer">bare</button><span>solves</span><button class="clear-button" id="clear-solves">clear</button></div>
+    <div class="session-summary"><span>${solves.length} solves</span><span>ao5 ${displayTime(averageOf(solves, 5))}</span><span>best ${displayTime(bestOf(solves, solves.length))}</span><button id="export-csv">export csv</button></div>
+    <div class="solve-list">${solves.map((solve, index) => `
+      <div class="solve-row"><span class="solve-index">${String(solves.length - index).padStart(2, '0')}</span><b class="${solve.dnf ? 'dnf' : ''}">${solve.dnf ? 'dnf' : displayTime(solve.time + (solve.plus2 ? 2000 : 0))}${solve.plus2 && !solve.dnf ? '<sup>+2</sup>' : ''}</b><span class="solve-scramble">${solve.scramble}</span><time>${new Date(solve.created).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time><button class="delete-solve" data-delete="${solve.created}" aria-label="Delete solve">×</button></div>`).join('') || '<div class="no-solves">no solves yet</div>'}</div>`;
+  $('clear-solves').onclick = () => {
+    if (!confirm('clear all solves?')) return;
+    data.solves = [];
+    saveStore(data);
+    render();
+    renderSessions();
+  };
+  $('export-csv').onclick = exportCSV;
+  document.querySelectorAll('[data-delete]').forEach((button) => {
+    button.onclick = () => {
+      data.solves = data.solves.filter((solve) => String(solve.created) !== button.dataset.delete);
+      saveStore(data);
+      render();
+      renderSessions();
+    };
+  });
+}
+
+function renderCustomize() {
+  $('customize').innerHTML = `
+    <div class="subpage-head"><button class="back-button" data-view="timer">bare</button><span>settings</span><span></span></div>
+    <div class="settings-wrap">
+      <section class="settings-section"><div class="section-label">theme</div><div class="theme-options">${Object.keys(palettes).map((name) => `<button class="theme-option ${name === currentTheme ? 'selected' : ''}" data-theme="${name}"><i style="--swatch:${palettes[name].bg};--spark:${palettes[name].accent}"></i>${name}</button>`).join('')}</div></section>
+      <section class="settings-section"><div class="section-label">custom css</div><textarea class="css-editor" id="css-editor" spellcheck="false" placeholder=":root {\n  --accent: #e2b714;\n}"></textarea><div class="editor-actions"><span>saved on this device</span><button id="reset-css">reset</button></div></section>
+      <section class="settings-section"><div class="section-label">setup files</div><p>themes are plain css and a small json manifest.</p><div class="file-actions"><button id="export-theme">export setup</button><button id="import-theme">import setup</button></div></section>
+    </div>`;
+  $('css-editor').value = customCSS;
+  $('css-editor').oninput = (event) => {
+    customCSS = event.target.value;
+    localStorage.setItem('bare.css', customCSS);
+    applyTheme();
+  };
+  $('reset-css').onclick = () => {
+    customCSS = '';
+    localStorage.removeItem('bare.css');
+    applyTheme();
+    renderCustomize();
+  };
+  document.querySelectorAll('[data-theme]').forEach((button) => {
+    button.onclick = () => {
+      currentTheme = button.dataset.theme;
+      localStorage.setItem('bare.theme', currentTheme);
+      applyTheme();
+      renderCustomize();
+    };
+  });
+  $('export-theme').onclick = exportTheme;
+  $('import-theme').onclick = () => $('theme-files').click();
+  $('theme-files').onchange = importTheme;
+}
+
+function download(name, content, type) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([content], { type }));
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 800);
+}
+
+function exportTheme() {
+  const manifest = { name: `${currentTheme} setup`, version: 1, compatibility: 'bare >=0.1', theme: currentTheme, files: ['theme.css'] };
+  const theme = customCSS || `:root {\n  --bg: ${palettes[currentTheme].bg};\n  --text: ${palettes[currentTheme].text};\n  --muted: ${palettes[currentTheme].muted};\n  --accent: ${palettes[currentTheme].accent};\n}`;
+  download('manifest.json', JSON.stringify(manifest, null, 2), 'application/json');
+  download('theme.css', theme, 'text/css');
+  showToast('setup exported');
+}
+
+async function importTheme(event) {
+  for (const file of event.target.files) {
+    const content = await file.text();
+    if (file.name.endsWith('.css')) customCSS = content;
+    if (file.name.endsWith('.json')) {
+      try {
+        const manifest = JSON.parse(content);
+        if (palettes[manifest.theme]) currentTheme = manifest.theme;
+      } catch {
+        return showToast('could not read manifest');
+      }
+    }
+  }
+  localStorage.setItem('bare.theme', currentTheme);
+  localStorage.setItem('bare.css', customCSS);
+  applyTheme();
+  renderCustomize();
+  showToast('setup imported');
+  event.target.value = '';
+}
+
+function exportCSV() {
+  const rows = [['time_ms', 'penalty', 'scramble', 'created'], ...activeSolves().map((solve) => [solve.dnf ? 'DNF' : solve.time, solve.dnf ? 'DNF' : solve.plus2 ? '+2' : '', solve.scramble, new Date(solve.created).toISOString()])];
+  download('bare-solves.csv', rows.map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(',')).join('\n'), 'text/csv');
+}
+
+function toggleCommandMenu() {
+  $('command-wrap').classList.toggle('visible');
+}
+
+document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
+document.querySelectorAll('[data-command]').forEach((button) => button.addEventListener('click', () => {
+  if (button.dataset.command === 'scramble') newScramble();
+  else setView(button.dataset.command);
+}));
+$('face').addEventListener('click', toggleTimer);
+$('scramble-refresh').addEventListener('click', newScramble);
+$('help').addEventListener('click', toggleCommandMenu);
+$('close-menu').addEventListener('click', () => $('command-wrap').classList.remove('visible'));
+$('command-wrap').addEventListener('click', (event) => {
+  if (event.target === $('command-wrap')) $('command-wrap').classList.remove('visible');
+});
+
+window.addEventListener('keydown', (event) => {
+  if (event.target.matches('textarea,input')) return;
+  if (event.code === 'Space') {
+    event.preventDefault();
+    if (!event.repeat) toggleTimer();
+  }
+  if (event.key.toLowerCase() === 'r' && currentView === 'timer') newScramble();
+  if (event.key.toLowerCase() === 't') setView('timer');
+  if (event.key.toLowerCase() === 's' && currentView === 'timer') setView('sessions');
+  if (event.key.toLowerCase() === 'g' && currentView === 'timer') setView('customize');
+  if (event.key === 'ArrowUp') setPenalty('plus2');
+  if (event.key.toLowerCase() === 'f') setPenalty('dnf');
+  if (event.key === 'Escape') {
+    if (state === 'running') {
+      clearInterval(ticker);
+      state = 'ready';
+      $('time').textContent = '0.00';
+      $('timer-state').textContent = 'ready';
+      $('face').classList.remove('running');
+      $('timer-message').innerHTML = '<kbd>space</kbd><span>to start</span>';
+    } else toggleCommandMenu();
+  }
+});
+
+window.addEventListener('blur', () => {
+  if (state === 'running') stopTimer();
+});
+
+applyTheme();
+render();
