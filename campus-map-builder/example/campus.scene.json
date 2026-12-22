@@ -12,11 +12,270 @@
   },
   "buildings": [
     {
-      "id": "library",
-      "name": "Example Library",
+      "id": "lib",
+      "name": "Main Library",
       "type": "modern",
       "rotation": 0,
       "x": 0,
+      "y": 0,
+      "width": 88,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        },
+        {
+          "level": 4,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "lib-101",
+          "kind": "room",
+          "name": "LIB-101 Library Services Office",
+          "level": 1
+        },
+        {
+          "id": "lib-102",
+          "kind": "room",
+          "name": "LIB-102 Circulation Desk",
+          "level": 1
+        },
+        {
+          "id": "lib-103",
+          "kind": "room",
+          "name": "LIB-103 Reading Room",
+          "level": 1
+        },
+        {
+          "id": "lib-104",
+          "kind": "room",
+          "name": "LIB-104 Group Study Room",
+          "level": 1
+        },
+        {
+          "id": "lib-105",
+          "kind": "room",
+          "name": "LIB-105 Archives Room",
+          "level": 1
+        },
+        {
+          "id": "lib-106",
+          "kind": "room",
+          "name": "LIB-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "lib-107",
+          "kind": "bathroom",
+          "name": "LIB-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lib-108",
+          "kind": "bathroom",
+          "name": "LIB-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lib-109",
+          "kind": "bathroom",
+          "name": "LIB-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "lib-110",
+          "kind": "stall",
+          "name": "LIB-110 Printing Stall",
+          "level": 1,
+          "stallType": "Printing",
+          "frontage": 50
+        },
+        {
+          "id": "lib-201",
+          "kind": "room",
+          "name": "LIB-201 Library Services Office",
+          "level": 2
+        },
+        {
+          "id": "lib-202",
+          "kind": "room",
+          "name": "LIB-202 Group Study Room",
+          "level": 2
+        },
+        {
+          "id": "lib-203",
+          "kind": "room",
+          "name": "LIB-203 Archives Room",
+          "level": 2
+        },
+        {
+          "id": "lib-204",
+          "kind": "room",
+          "name": "LIB-204 Media Lab",
+          "level": 2
+        },
+        {
+          "id": "lib-205",
+          "kind": "room",
+          "name": "LIB-205 Research Help Desk",
+          "level": 2
+        },
+        {
+          "id": "lib-206",
+          "kind": "room",
+          "name": "LIB-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "lib-207",
+          "kind": "bathroom",
+          "name": "LIB-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lib-208",
+          "kind": "bathroom",
+          "name": "LIB-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lib-301",
+          "kind": "room",
+          "name": "LIB-301 Library Services Office",
+          "level": 3
+        },
+        {
+          "id": "lib-302",
+          "kind": "room",
+          "name": "LIB-302 Media Lab",
+          "level": 3
+        },
+        {
+          "id": "lib-303",
+          "kind": "room",
+          "name": "LIB-303 Research Help Desk",
+          "level": 3
+        },
+        {
+          "id": "lib-304",
+          "kind": "room",
+          "name": "LIB-304 Periodicals",
+          "level": 3
+        },
+        {
+          "id": "lib-305",
+          "kind": "room",
+          "name": "LIB-305 Quiet Study Room",
+          "level": 3
+        },
+        {
+          "id": "lib-306",
+          "kind": "room",
+          "name": "LIB-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "lib-307",
+          "kind": "bathroom",
+          "name": "LIB-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lib-308",
+          "kind": "bathroom",
+          "name": "LIB-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lib-401",
+          "kind": "room",
+          "name": "LIB-401 Library Services Office",
+          "level": 4
+        },
+        {
+          "id": "lib-402",
+          "kind": "room",
+          "name": "LIB-402 Periodicals",
+          "level": 4
+        },
+        {
+          "id": "lib-403",
+          "kind": "room",
+          "name": "LIB-403 Quiet Study Room",
+          "level": 4
+        },
+        {
+          "id": "lib-404",
+          "kind": "room",
+          "name": "LIB-404 Circulation Desk",
+          "level": 4
+        },
+        {
+          "id": "lib-405",
+          "kind": "room",
+          "name": "LIB-405 Reading Room",
+          "level": 4
+        },
+        {
+          "id": "lib-406",
+          "kind": "room",
+          "name": "LIB-406 Faculty and Staff Workroom",
+          "level": 4
+        },
+        {
+          "id": "lib-407",
+          "kind": "bathroom",
+          "name": "LIB-407 Male Comfort Room",
+          "level": 4,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lib-408",
+          "kind": "bathroom",
+          "name": "LIB-408 Female Comfort Room",
+          "level": 4,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "sci",
+      "name": "Science Hall",
+      "type": "gabled",
+      "rotation": 0,
+      "x": 150,
       "y": 0,
       "width": 92,
       "depth": 52,
@@ -28,7 +287,266 @@
       "floors": [
         {
           "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
           "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        },
+        {
+          "level": 4,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "sci-101",
+          "kind": "room",
+          "name": "SCI-101 Natural Sciences Office",
+          "level": 1
+        },
+        {
+          "id": "sci-102",
+          "kind": "room",
+          "name": "SCI-102 Robotics Lab",
+          "level": 1
+        },
+        {
+          "id": "sci-103",
+          "kind": "room",
+          "name": "SCI-103 Physics Lab",
+          "level": 1
+        },
+        {
+          "id": "sci-104",
+          "kind": "room",
+          "name": "SCI-104 Chemistry Lab",
+          "level": 1
+        },
+        {
+          "id": "sci-105",
+          "kind": "room",
+          "name": "SCI-105 Biology Lab",
+          "level": 1
+        },
+        {
+          "id": "sci-106",
+          "kind": "room",
+          "name": "SCI-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "sci-107",
+          "kind": "bathroom",
+          "name": "SCI-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "sci-108",
+          "kind": "bathroom",
+          "name": "SCI-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "sci-109",
+          "kind": "bathroom",
+          "name": "SCI-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "sci-110",
+          "kind": "stall",
+          "name": "SCI-110 Lab Supplies Stall",
+          "level": 1,
+          "stallType": "Lab Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "sci-201",
+          "kind": "room",
+          "name": "SCI-201 Natural Sciences Office",
+          "level": 2
+        },
+        {
+          "id": "sci-202",
+          "kind": "room",
+          "name": "SCI-202 Chemistry Lab",
+          "level": 2
+        },
+        {
+          "id": "sci-203",
+          "kind": "room",
+          "name": "SCI-203 Biology Lab",
+          "level": 2
+        },
+        {
+          "id": "sci-204",
+          "kind": "room",
+          "name": "SCI-204 Materials Lab",
+          "level": 2
+        },
+        {
+          "id": "sci-205",
+          "kind": "room",
+          "name": "SCI-205 Instrument Room",
+          "level": 2
+        },
+        {
+          "id": "sci-206",
+          "kind": "room",
+          "name": "SCI-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "sci-207",
+          "kind": "bathroom",
+          "name": "SCI-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "sci-208",
+          "kind": "bathroom",
+          "name": "SCI-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "sci-301",
+          "kind": "room",
+          "name": "SCI-301 Natural Sciences Office",
+          "level": 3
+        },
+        {
+          "id": "sci-302",
+          "kind": "room",
+          "name": "SCI-302 Materials Lab",
+          "level": 3
+        },
+        {
+          "id": "sci-303",
+          "kind": "room",
+          "name": "SCI-303 Instrument Room",
+          "level": 3
+        },
+        {
+          "id": "sci-304",
+          "kind": "room",
+          "name": "SCI-304 Research Lab",
+          "level": 3
+        },
+        {
+          "id": "sci-305",
+          "kind": "room",
+          "name": "SCI-305 Lecture Room",
+          "level": 3
+        },
+        {
+          "id": "sci-306",
+          "kind": "room",
+          "name": "SCI-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "sci-307",
+          "kind": "bathroom",
+          "name": "SCI-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "sci-308",
+          "kind": "bathroom",
+          "name": "SCI-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "sci-401",
+          "kind": "room",
+          "name": "SCI-401 Natural Sciences Office",
+          "level": 4
+        },
+        {
+          "id": "sci-402",
+          "kind": "room",
+          "name": "SCI-402 Research Lab",
+          "level": 4
+        },
+        {
+          "id": "sci-403",
+          "kind": "room",
+          "name": "SCI-403 Lecture Room",
+          "level": 4
+        },
+        {
+          "id": "sci-404",
+          "kind": "room",
+          "name": "SCI-404 Robotics Lab",
+          "level": 4
+        },
+        {
+          "id": "sci-405",
+          "kind": "room",
+          "name": "SCI-405 Physics Lab",
+          "level": 4
+        },
+        {
+          "id": "sci-406",
+          "kind": "room",
+          "name": "SCI-406 Faculty and Staff Workroom",
+          "level": 4
+        },
+        {
+          "id": "sci-407",
+          "kind": "bathroom",
+          "name": "SCI-407 Male Comfort Room",
+          "level": 4,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "sci-408",
+          "kind": "bathroom",
+          "name": "SCI-408 Female Comfort Room",
+          "level": 4,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "name": "Arts Center",
+      "type": "gabled",
+      "rotation": 0,
+      "x": 300,
+      "y": 0,
+      "width": 96,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
         },
         {
           "level": 2,
@@ -41,34 +559,188 @@
       ],
       "destinations": [
         {
-          "id": "desk",
+          "id": "art-101",
           "kind": "room",
-          "name": "Help Desk",
+          "name": "ART-101 Arts and Media Office",
           "level": 1
         },
         {
-          "id": "reading",
+          "id": "art-102",
           "kind": "room",
-          "name": "Reading Room",
+          "name": "ART-102 Art Studio",
+          "level": 1
+        },
+        {
+          "id": "art-103",
+          "kind": "room",
+          "name": "ART-103 Music Practice Room",
+          "level": 1
+        },
+        {
+          "id": "art-104",
+          "kind": "room",
+          "name": "ART-104 Design Lab",
+          "level": 1
+        },
+        {
+          "id": "art-105",
+          "kind": "room",
+          "name": "ART-105 Gallery",
+          "level": 1
+        },
+        {
+          "id": "art-106",
+          "kind": "room",
+          "name": "ART-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "art-107",
+          "kind": "bathroom",
+          "name": "ART-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "art-108",
+          "kind": "bathroom",
+          "name": "ART-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "art-109",
+          "kind": "bathroom",
+          "name": "ART-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "art-110",
+          "kind": "stall",
+          "name": "ART-110 Art Supplies Stall",
+          "level": 1,
+          "stallType": "Art Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "art-201",
+          "kind": "room",
+          "name": "ART-201 Arts and Media Office",
           "level": 2
         },
         {
-          "id": "archive",
+          "id": "art-202",
           "kind": "room",
-          "name": "Archives",
+          "name": "ART-202 Design Lab",
+          "level": 2
+        },
+        {
+          "id": "art-203",
+          "kind": "room",
+          "name": "ART-203 Gallery",
+          "level": 2
+        },
+        {
+          "id": "art-204",
+          "kind": "room",
+          "name": "ART-204 Rehearsal Room",
+          "level": 2
+        },
+        {
+          "id": "art-205",
+          "kind": "room",
+          "name": "ART-205 Digital Arts Studio",
+          "level": 2
+        },
+        {
+          "id": "art-206",
+          "kind": "room",
+          "name": "ART-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "art-207",
+          "kind": "bathroom",
+          "name": "ART-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "art-208",
+          "kind": "bathroom",
+          "name": "ART-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "art-301",
+          "kind": "room",
+          "name": "ART-301 Arts and Media Office",
           "level": 3
+        },
+        {
+          "id": "art-302",
+          "kind": "room",
+          "name": "ART-302 Rehearsal Room",
+          "level": 3
+        },
+        {
+          "id": "art-303",
+          "kind": "room",
+          "name": "ART-303 Digital Arts Studio",
+          "level": 3
+        },
+        {
+          "id": "art-304",
+          "kind": "room",
+          "name": "ART-304 Sculpture Workshop",
+          "level": 3
+        },
+        {
+          "id": "art-305",
+          "kind": "room",
+          "name": "ART-305 Black Box Theater",
+          "level": 3
+        },
+        {
+          "id": "art-306",
+          "kind": "room",
+          "name": "ART-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "art-307",
+          "kind": "bathroom",
+          "name": "ART-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "art-308",
+          "kind": "bathroom",
+          "name": "ART-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
         }
       ]
     },
     {
-      "id": "science",
-      "name": "Science Hall",
-      "type": "gabled",
+      "id": "adm",
+      "name": "Campus Admin",
+      "type": "campus",
       "rotation": 0,
-      "x": 120,
+      "x": 450,
       "y": 0,
-      "width": 94,
-      "depth": 50,
+      "width": 88,
+      "depth": 52,
       "floorHeight": 15,
       "towerSide": "right",
       "towerWidth": 18,
@@ -77,36 +749,200 @@
       "floors": [
         {
           "level": 1,
-          "windows": 5
+          "windows": 4
         },
         {
           "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
           "windows": 5
         }
       ],
       "destinations": [
         {
-          "id": "lab",
+          "id": "adm-101",
           "kind": "room",
-          "name": "Robotics Lab",
+          "name": "ADM-101 Campus Administration Office",
+          "level": 1
+        },
+        {
+          "id": "adm-102",
+          "kind": "room",
+          "name": "ADM-102 Admissions Office",
+          "level": 1
+        },
+        {
+          "id": "adm-103",
+          "kind": "room",
+          "name": "ADM-103 Registrar Office",
+          "level": 1
+        },
+        {
+          "id": "adm-104",
+          "kind": "room",
+          "name": "ADM-104 Cashier",
+          "level": 1
+        },
+        {
+          "id": "adm-105",
+          "kind": "room",
+          "name": "ADM-105 Records Archive",
+          "level": 1
+        },
+        {
+          "id": "adm-106",
+          "kind": "room",
+          "name": "ADM-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "adm-107",
+          "kind": "bathroom",
+          "name": "ADM-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "adm-108",
+          "kind": "bathroom",
+          "name": "ADM-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "adm-109",
+          "kind": "bathroom",
+          "name": "ADM-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "adm-110",
+          "kind": "stall",
+          "name": "ADM-110 Copy and Forms Stall",
+          "level": 1,
+          "stallType": "Copy and Forms",
+          "frontage": 50
+        },
+        {
+          "id": "adm-201",
+          "kind": "room",
+          "name": "ADM-201 Campus Administration Office",
           "level": 2
         },
         {
-          "id": "studio",
+          "id": "adm-202",
           "kind": "room",
-          "name": "Science Studio",
-          "level": 1
+          "name": "ADM-202 Cashier",
+          "level": 2
+        },
+        {
+          "id": "adm-203",
+          "kind": "room",
+          "name": "ADM-203 Records Archive",
+          "level": 2
+        },
+        {
+          "id": "adm-204",
+          "kind": "room",
+          "name": "ADM-204 Dean's Office",
+          "level": 2
+        },
+        {
+          "id": "adm-205",
+          "kind": "room",
+          "name": "ADM-205 Student Services",
+          "level": 2
+        },
+        {
+          "id": "adm-206",
+          "kind": "room",
+          "name": "ADM-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "adm-207",
+          "kind": "bathroom",
+          "name": "ADM-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "adm-208",
+          "kind": "bathroom",
+          "name": "ADM-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "adm-301",
+          "kind": "room",
+          "name": "ADM-301 Campus Administration Office",
+          "level": 3
+        },
+        {
+          "id": "adm-302",
+          "kind": "room",
+          "name": "ADM-302 Dean's Office",
+          "level": 3
+        },
+        {
+          "id": "adm-303",
+          "kind": "room",
+          "name": "ADM-303 Student Services",
+          "level": 3
+        },
+        {
+          "id": "adm-304",
+          "kind": "room",
+          "name": "ADM-304 Conference Room",
+          "level": 3
+        },
+        {
+          "id": "adm-305",
+          "kind": "room",
+          "name": "ADM-305 Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "adm-306",
+          "kind": "room",
+          "name": "ADM-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "adm-307",
+          "kind": "bathroom",
+          "name": "ADM-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "adm-308",
+          "kind": "bathroom",
+          "name": "ADM-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
         }
       ]
     },
     {
-      "id": "commons",
+      "id": "stc",
       "name": "Student Commons",
       "type": "modern",
       "rotation": 0,
-      "x": 120,
-      "y": 110,
-      "width": 84,
+      "x": 600,
+      "y": 0,
+      "width": 92,
       "depth": 48,
       "floorHeight": 15,
       "towerSide": "right",
@@ -116,58 +952,6160 @@
       "floors": [
         {
           "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
           "windows": 5
         }
       ],
       "destinations": [
         {
-          "id": "club",
+          "id": "stc-101",
           "kind": "room",
-          "name": "Club Room",
+          "name": "STC-101 Student Life Office",
           "level": 1
+        },
+        {
+          "id": "stc-102",
+          "kind": "room",
+          "name": "STC-102 Student Help Desk",
+          "level": 1
+        },
+        {
+          "id": "stc-103",
+          "kind": "room",
+          "name": "STC-103 Club Lounge",
+          "level": 1
+        },
+        {
+          "id": "stc-104",
+          "kind": "room",
+          "name": "STC-104 Meeting Room",
+          "level": 1
+        },
+        {
+          "id": "stc-105",
+          "kind": "room",
+          "name": "STC-105 Peer Support Room",
+          "level": 1
+        },
+        {
+          "id": "stc-106",
+          "kind": "room",
+          "name": "STC-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "stc-107",
+          "kind": "bathroom",
+          "name": "STC-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "stc-108",
+          "kind": "bathroom",
+          "name": "STC-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "stc-109",
+          "kind": "bathroom",
+          "name": "STC-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "stc-110",
+          "kind": "stall",
+          "name": "STC-110 Food Stall",
+          "level": 1,
+          "stallType": "Food",
+          "frontage": 50
+        },
+        {
+          "id": "stc-201",
+          "kind": "room",
+          "name": "STC-201 Student Life Office",
+          "level": 2
+        },
+        {
+          "id": "stc-202",
+          "kind": "room",
+          "name": "STC-202 Meeting Room",
+          "level": 2
+        },
+        {
+          "id": "stc-203",
+          "kind": "room",
+          "name": "STC-203 Peer Support Room",
+          "level": 2
+        },
+        {
+          "id": "stc-204",
+          "kind": "room",
+          "name": "STC-204 Student Kitchen",
+          "level": 2
+        },
+        {
+          "id": "stc-205",
+          "kind": "room",
+          "name": "STC-205 Event Room",
+          "level": 2
+        },
+        {
+          "id": "stc-206",
+          "kind": "room",
+          "name": "STC-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "stc-207",
+          "kind": "bathroom",
+          "name": "STC-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "stc-208",
+          "kind": "bathroom",
+          "name": "STC-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "stc-301",
+          "kind": "room",
+          "name": "STC-301 Student Life Office",
+          "level": 3
+        },
+        {
+          "id": "stc-302",
+          "kind": "room",
+          "name": "STC-302 Student Kitchen",
+          "level": 3
+        },
+        {
+          "id": "stc-303",
+          "kind": "room",
+          "name": "STC-303 Event Room",
+          "level": 3
+        },
+        {
+          "id": "stc-304",
+          "kind": "room",
+          "name": "STC-304 Quiet Lounge",
+          "level": 3
+        },
+        {
+          "id": "stc-305",
+          "kind": "room",
+          "name": "STC-305 Campus Store",
+          "level": 3
+        },
+        {
+          "id": "stc-306",
+          "kind": "room",
+          "name": "STC-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "stc-307",
+          "kind": "bathroom",
+          "name": "STC-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "stc-308",
+          "kind": "bathroom",
+          "name": "STC-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "tec",
+      "name": "Tech Center",
+      "type": "modern",
+      "rotation": 0,
+      "x": 750,
+      "y": 0,
+      "width": 96,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        },
+        {
+          "level": 4,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "tec-101",
+          "kind": "room",
+          "name": "TEC-101 Information Technology Office",
+          "level": 1
+        },
+        {
+          "id": "tec-102",
+          "kind": "room",
+          "name": "TEC-102 Computer Lab 1",
+          "level": 1
+        },
+        {
+          "id": "tec-103",
+          "kind": "room",
+          "name": "TEC-103 Computer Lab 2",
+          "level": 1
+        },
+        {
+          "id": "tec-104",
+          "kind": "room",
+          "name": "TEC-104 Network Lab",
+          "level": 1
+        },
+        {
+          "id": "tec-105",
+          "kind": "room",
+          "name": "TEC-105 Cybersecurity Lab",
+          "level": 1
+        },
+        {
+          "id": "tec-106",
+          "kind": "room",
+          "name": "TEC-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "tec-107",
+          "kind": "bathroom",
+          "name": "TEC-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "tec-108",
+          "kind": "bathroom",
+          "name": "TEC-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "tec-109",
+          "kind": "bathroom",
+          "name": "TEC-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "tec-110",
+          "kind": "stall",
+          "name": "TEC-110 Printing Stall",
+          "level": 1,
+          "stallType": "Printing",
+          "frontage": 50
+        },
+        {
+          "id": "tec-201",
+          "kind": "room",
+          "name": "TEC-201 Information Technology Office",
+          "level": 2
+        },
+        {
+          "id": "tec-202",
+          "kind": "room",
+          "name": "TEC-202 Network Lab",
+          "level": 2
+        },
+        {
+          "id": "tec-203",
+          "kind": "room",
+          "name": "TEC-203 Cybersecurity Lab",
+          "level": 2
+        },
+        {
+          "id": "tec-204",
+          "kind": "room",
+          "name": "TEC-204 AI Lab",
+          "level": 2
+        },
+        {
+          "id": "tec-205",
+          "kind": "room",
+          "name": "TEC-205 Software Studio",
+          "level": 2
+        },
+        {
+          "id": "tec-206",
+          "kind": "room",
+          "name": "TEC-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "tec-207",
+          "kind": "bathroom",
+          "name": "TEC-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "tec-208",
+          "kind": "bathroom",
+          "name": "TEC-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "tec-301",
+          "kind": "room",
+          "name": "TEC-301 Information Technology Office",
+          "level": 3
+        },
+        {
+          "id": "tec-302",
+          "kind": "room",
+          "name": "TEC-302 AI Lab",
+          "level": 3
+        },
+        {
+          "id": "tec-303",
+          "kind": "room",
+          "name": "TEC-303 Software Studio",
+          "level": 3
+        },
+        {
+          "id": "tec-304",
+          "kind": "room",
+          "name": "TEC-304 Hardware Workshop",
+          "level": 3
+        },
+        {
+          "id": "tec-305",
+          "kind": "room",
+          "name": "TEC-305 Tech Help Desk",
+          "level": 3
+        },
+        {
+          "id": "tec-306",
+          "kind": "room",
+          "name": "TEC-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "tec-307",
+          "kind": "bathroom",
+          "name": "TEC-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "tec-308",
+          "kind": "bathroom",
+          "name": "TEC-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "tec-401",
+          "kind": "room",
+          "name": "TEC-401 Information Technology Office",
+          "level": 4
+        },
+        {
+          "id": "tec-402",
+          "kind": "room",
+          "name": "TEC-402 Hardware Workshop",
+          "level": 4
+        },
+        {
+          "id": "tec-403",
+          "kind": "room",
+          "name": "TEC-403 Tech Help Desk",
+          "level": 4
+        },
+        {
+          "id": "tec-404",
+          "kind": "room",
+          "name": "TEC-404 Computer Lab 1",
+          "level": 4
+        },
+        {
+          "id": "tec-405",
+          "kind": "room",
+          "name": "TEC-405 Computer Lab 2",
+          "level": 4
+        },
+        {
+          "id": "tec-406",
+          "kind": "room",
+          "name": "TEC-406 Faculty and Staff Workroom",
+          "level": 4
+        },
+        {
+          "id": "tec-407",
+          "kind": "bathroom",
+          "name": "TEC-407 Male Comfort Room",
+          "level": 4,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "tec-408",
+          "kind": "bathroom",
+          "name": "TEC-408 Female Comfort Room",
+          "level": 4,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "hlt",
+      "name": "Health Center",
+      "type": "modern",
+      "rotation": 0,
+      "x": 900,
+      "y": 0,
+      "width": 88,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "hlt-101",
+          "kind": "room",
+          "name": "HLT-101 Health Services Office",
+          "level": 1
+        },
+        {
+          "id": "hlt-102",
+          "kind": "room",
+          "name": "HLT-102 Primary Care Clinic",
+          "level": 1
+        },
+        {
+          "id": "hlt-103",
+          "kind": "room",
+          "name": "HLT-103 Nurse Station",
+          "level": 1
+        },
+        {
+          "id": "hlt-104",
+          "kind": "room",
+          "name": "HLT-104 Counseling Room",
+          "level": 1
+        },
+        {
+          "id": "hlt-105",
+          "kind": "room",
+          "name": "HLT-105 Health Education Room",
+          "level": 1
+        },
+        {
+          "id": "hlt-106",
+          "kind": "room",
+          "name": "HLT-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "hlt-107",
+          "kind": "bathroom",
+          "name": "HLT-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "hlt-108",
+          "kind": "bathroom",
+          "name": "HLT-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "hlt-109",
+          "kind": "bathroom",
+          "name": "HLT-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "hlt-110",
+          "kind": "stall",
+          "name": "HLT-110 Medical Supplies Stall",
+          "level": 1,
+          "stallType": "Medical Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "hlt-201",
+          "kind": "room",
+          "name": "HLT-201 Health Services Office",
+          "level": 2
+        },
+        {
+          "id": "hlt-202",
+          "kind": "room",
+          "name": "HLT-202 Counseling Room",
+          "level": 2
+        },
+        {
+          "id": "hlt-203",
+          "kind": "room",
+          "name": "HLT-203 Health Education Room",
+          "level": 2
+        },
+        {
+          "id": "hlt-204",
+          "kind": "room",
+          "name": "HLT-204 Wellness Studio",
+          "level": 2
+        },
+        {
+          "id": "hlt-205",
+          "kind": "room",
+          "name": "HLT-205 Treatment Room",
+          "level": 2
+        },
+        {
+          "id": "hlt-206",
+          "kind": "room",
+          "name": "HLT-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "hlt-207",
+          "kind": "bathroom",
+          "name": "HLT-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "hlt-208",
+          "kind": "bathroom",
+          "name": "HLT-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "hlt-301",
+          "kind": "room",
+          "name": "HLT-301 Health Services Office",
+          "level": 3
+        },
+        {
+          "id": "hlt-302",
+          "kind": "room",
+          "name": "HLT-302 Wellness Studio",
+          "level": 3
+        },
+        {
+          "id": "hlt-303",
+          "kind": "room",
+          "name": "HLT-303 Treatment Room",
+          "level": 3
+        },
+        {
+          "id": "hlt-304",
+          "kind": "room",
+          "name": "HLT-304 Telehealth Room",
+          "level": 3
+        },
+        {
+          "id": "hlt-305",
+          "kind": "room",
+          "name": "HLT-305 Medical Records",
+          "level": 3
+        },
+        {
+          "id": "hlt-306",
+          "kind": "room",
+          "name": "HLT-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "hlt-307",
+          "kind": "bathroom",
+          "name": "HLT-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "hlt-308",
+          "kind": "bathroom",
+          "name": "HLT-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "eng",
+      "name": "Engineering Hall",
+      "type": "gabled",
+      "rotation": 0,
+      "x": 1050,
+      "y": 0,
+      "width": 92,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        },
+        {
+          "level": 4,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "eng-101",
+          "kind": "room",
+          "name": "ENG-101 Engineering Office",
+          "level": 1
+        },
+        {
+          "id": "eng-102",
+          "kind": "room",
+          "name": "ENG-102 Mechanical Lab",
+          "level": 1
+        },
+        {
+          "id": "eng-103",
+          "kind": "room",
+          "name": "ENG-103 Electrical Lab",
+          "level": 1
+        },
+        {
+          "id": "eng-104",
+          "kind": "room",
+          "name": "ENG-104 Civil Engineering Lab",
+          "level": 1
+        },
+        {
+          "id": "eng-105",
+          "kind": "room",
+          "name": "ENG-105 Robotics Workshop",
+          "level": 1
+        },
+        {
+          "id": "eng-106",
+          "kind": "room",
+          "name": "ENG-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "eng-107",
+          "kind": "bathroom",
+          "name": "ENG-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eng-108",
+          "kind": "bathroom",
+          "name": "ENG-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eng-109",
+          "kind": "bathroom",
+          "name": "ENG-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "eng-110",
+          "kind": "stall",
+          "name": "ENG-110 Engineering Parts Stall",
+          "level": 1,
+          "stallType": "Engineering Parts",
+          "frontage": 50
+        },
+        {
+          "id": "eng-201",
+          "kind": "room",
+          "name": "ENG-201 Engineering Office",
+          "level": 2
+        },
+        {
+          "id": "eng-202",
+          "kind": "room",
+          "name": "ENG-202 Civil Engineering Lab",
+          "level": 2
+        },
+        {
+          "id": "eng-203",
+          "kind": "room",
+          "name": "ENG-203 Robotics Workshop",
+          "level": 2
+        },
+        {
+          "id": "eng-204",
+          "kind": "room",
+          "name": "ENG-204 Materials Test Lab",
+          "level": 2
+        },
+        {
+          "id": "eng-205",
+          "kind": "room",
+          "name": "ENG-205 Project Studio",
+          "level": 2
+        },
+        {
+          "id": "eng-206",
+          "kind": "room",
+          "name": "ENG-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "eng-207",
+          "kind": "bathroom",
+          "name": "ENG-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eng-208",
+          "kind": "bathroom",
+          "name": "ENG-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eng-301",
+          "kind": "room",
+          "name": "ENG-301 Engineering Office",
+          "level": 3
+        },
+        {
+          "id": "eng-302",
+          "kind": "room",
+          "name": "ENG-302 Materials Test Lab",
+          "level": 3
+        },
+        {
+          "id": "eng-303",
+          "kind": "room",
+          "name": "ENG-303 Project Studio",
+          "level": 3
+        },
+        {
+          "id": "eng-304",
+          "kind": "room",
+          "name": "ENG-304 Surveying Room",
+          "level": 3
+        },
+        {
+          "id": "eng-305",
+          "kind": "room",
+          "name": "ENG-305 Design Review Room",
+          "level": 3
+        },
+        {
+          "id": "eng-306",
+          "kind": "room",
+          "name": "ENG-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "eng-307",
+          "kind": "bathroom",
+          "name": "ENG-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eng-308",
+          "kind": "bathroom",
+          "name": "ENG-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eng-401",
+          "kind": "room",
+          "name": "ENG-401 Engineering Office",
+          "level": 4
+        },
+        {
+          "id": "eng-402",
+          "kind": "room",
+          "name": "ENG-402 Surveying Room",
+          "level": 4
+        },
+        {
+          "id": "eng-403",
+          "kind": "room",
+          "name": "ENG-403 Design Review Room",
+          "level": 4
+        },
+        {
+          "id": "eng-404",
+          "kind": "room",
+          "name": "ENG-404 Mechanical Lab",
+          "level": 4
+        },
+        {
+          "id": "eng-405",
+          "kind": "room",
+          "name": "ENG-405 Electrical Lab",
+          "level": 4
+        },
+        {
+          "id": "eng-406",
+          "kind": "room",
+          "name": "ENG-406 Faculty and Staff Workroom",
+          "level": 4
+        },
+        {
+          "id": "eng-407",
+          "kind": "bathroom",
+          "name": "ENG-407 Male Comfort Room",
+          "level": 4,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eng-408",
+          "kind": "bathroom",
+          "name": "ENG-408 Female Comfort Room",
+          "level": 4,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "bus",
+      "name": "Business School",
+      "type": "gabled",
+      "rotation": 0,
+      "x": 0,
+      "y": 150,
+      "width": 96,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        },
+        {
+          "level": 4,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "bus-101",
+          "kind": "room",
+          "name": "BUS-101 Business Administration Office",
+          "level": 1
+        },
+        {
+          "id": "bus-102",
+          "kind": "room",
+          "name": "BUS-102 Accounting Lab",
+          "level": 1
+        },
+        {
+          "id": "bus-103",
+          "kind": "room",
+          "name": "BUS-103 Marketing Studio",
+          "level": 1
+        },
+        {
+          "id": "bus-104",
+          "kind": "room",
+          "name": "BUS-104 Entrepreneurship Hub",
+          "level": 1
+        },
+        {
+          "id": "bus-105",
+          "kind": "room",
+          "name": "BUS-105 Finance Lab",
+          "level": 1
+        },
+        {
+          "id": "bus-106",
+          "kind": "room",
+          "name": "BUS-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "bus-107",
+          "kind": "bathroom",
+          "name": "BUS-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "bus-108",
+          "kind": "bathroom",
+          "name": "BUS-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "bus-109",
+          "kind": "bathroom",
+          "name": "BUS-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "bus-110",
+          "kind": "stall",
+          "name": "BUS-110 Coffee Stall",
+          "level": 1,
+          "stallType": "Coffee",
+          "frontage": 50
+        },
+        {
+          "id": "bus-201",
+          "kind": "room",
+          "name": "BUS-201 Business Administration Office",
+          "level": 2
+        },
+        {
+          "id": "bus-202",
+          "kind": "room",
+          "name": "BUS-202 Entrepreneurship Hub",
+          "level": 2
+        },
+        {
+          "id": "bus-203",
+          "kind": "room",
+          "name": "BUS-203 Finance Lab",
+          "level": 2
+        },
+        {
+          "id": "bus-204",
+          "kind": "room",
+          "name": "BUS-204 Case Study Room",
+          "level": 2
+        },
+        {
+          "id": "bus-205",
+          "kind": "room",
+          "name": "BUS-205 Business Incubator",
+          "level": 2
+        },
+        {
+          "id": "bus-206",
+          "kind": "room",
+          "name": "BUS-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "bus-207",
+          "kind": "bathroom",
+          "name": "BUS-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "bus-208",
+          "kind": "bathroom",
+          "name": "BUS-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "bus-301",
+          "kind": "room",
+          "name": "BUS-301 Business Administration Office",
+          "level": 3
+        },
+        {
+          "id": "bus-302",
+          "kind": "room",
+          "name": "BUS-302 Case Study Room",
+          "level": 3
+        },
+        {
+          "id": "bus-303",
+          "kind": "room",
+          "name": "BUS-303 Business Incubator",
+          "level": 3
+        },
+        {
+          "id": "bus-304",
+          "kind": "room",
+          "name": "BUS-304 Analytics Lab",
+          "level": 3
+        },
+        {
+          "id": "bus-305",
+          "kind": "room",
+          "name": "BUS-305 Conference Room",
+          "level": 3
+        },
+        {
+          "id": "bus-306",
+          "kind": "room",
+          "name": "BUS-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "bus-307",
+          "kind": "bathroom",
+          "name": "BUS-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "bus-308",
+          "kind": "bathroom",
+          "name": "BUS-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "bus-401",
+          "kind": "room",
+          "name": "BUS-401 Business Administration Office",
+          "level": 4
+        },
+        {
+          "id": "bus-402",
+          "kind": "room",
+          "name": "BUS-402 Analytics Lab",
+          "level": 4
+        },
+        {
+          "id": "bus-403",
+          "kind": "room",
+          "name": "BUS-403 Conference Room",
+          "level": 4
+        },
+        {
+          "id": "bus-404",
+          "kind": "room",
+          "name": "BUS-404 Accounting Lab",
+          "level": 4
+        },
+        {
+          "id": "bus-405",
+          "kind": "room",
+          "name": "BUS-405 Marketing Studio",
+          "level": 4
+        },
+        {
+          "id": "bus-406",
+          "kind": "room",
+          "name": "BUS-406 Faculty and Staff Workroom",
+          "level": 4
+        },
+        {
+          "id": "bus-407",
+          "kind": "bathroom",
+          "name": "BUS-407 Male Comfort Room",
+          "level": 4,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "bus-408",
+          "kind": "bathroom",
+          "name": "BUS-408 Female Comfort Room",
+          "level": 4,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "edu",
+      "name": "Teacher Education",
+      "type": "modern",
+      "rotation": 0,
+      "x": 150,
+      "y": 150,
+      "width": 88,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        },
+        {
+          "level": 4,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "edu-101",
+          "kind": "room",
+          "name": "EDU-101 Teacher Education Office",
+          "level": 1
+        },
+        {
+          "id": "edu-102",
+          "kind": "room",
+          "name": "EDU-102 Microteaching Lab",
+          "level": 1
+        },
+        {
+          "id": "edu-103",
+          "kind": "room",
+          "name": "EDU-103 Curriculum Resource Room",
+          "level": 1
+        },
+        {
+          "id": "edu-104",
+          "kind": "room",
+          "name": "EDU-104 Learning Materials Lab",
+          "level": 1
+        },
+        {
+          "id": "edu-105",
+          "kind": "room",
+          "name": "EDU-105 Classroom Simulation",
+          "level": 1
+        },
+        {
+          "id": "edu-106",
+          "kind": "room",
+          "name": "EDU-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "edu-107",
+          "kind": "bathroom",
+          "name": "EDU-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "edu-108",
+          "kind": "bathroom",
+          "name": "EDU-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "edu-109",
+          "kind": "bathroom",
+          "name": "EDU-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "edu-110",
+          "kind": "stall",
+          "name": "EDU-110 Teaching Supplies Stall",
+          "level": 1,
+          "stallType": "Teaching Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "edu-201",
+          "kind": "room",
+          "name": "EDU-201 Teacher Education Office",
+          "level": 2
+        },
+        {
+          "id": "edu-202",
+          "kind": "room",
+          "name": "EDU-202 Learning Materials Lab",
+          "level": 2
+        },
+        {
+          "id": "edu-203",
+          "kind": "room",
+          "name": "EDU-203 Classroom Simulation",
+          "level": 2
+        },
+        {
+          "id": "edu-204",
+          "kind": "room",
+          "name": "EDU-204 Reading Instruction Lab",
+          "level": 2
+        },
+        {
+          "id": "edu-205",
+          "kind": "room",
+          "name": "EDU-205 Faculty Seminar Room",
+          "level": 2
+        },
+        {
+          "id": "edu-206",
+          "kind": "room",
+          "name": "EDU-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "edu-207",
+          "kind": "bathroom",
+          "name": "EDU-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "edu-208",
+          "kind": "bathroom",
+          "name": "EDU-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "edu-301",
+          "kind": "room",
+          "name": "EDU-301 Teacher Education Office",
+          "level": 3
+        },
+        {
+          "id": "edu-302",
+          "kind": "room",
+          "name": "EDU-302 Reading Instruction Lab",
+          "level": 3
+        },
+        {
+          "id": "edu-303",
+          "kind": "room",
+          "name": "EDU-303 Faculty Seminar Room",
+          "level": 3
+        },
+        {
+          "id": "edu-304",
+          "kind": "room",
+          "name": "EDU-304 Assessment Studio",
+          "level": 3
+        },
+        {
+          "id": "edu-305",
+          "kind": "room",
+          "name": "EDU-305 Practice Classroom",
+          "level": 3
+        },
+        {
+          "id": "edu-306",
+          "kind": "room",
+          "name": "EDU-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "edu-307",
+          "kind": "bathroom",
+          "name": "EDU-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "edu-308",
+          "kind": "bathroom",
+          "name": "EDU-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "edu-401",
+          "kind": "room",
+          "name": "EDU-401 Teacher Education Office",
+          "level": 4
+        },
+        {
+          "id": "edu-402",
+          "kind": "room",
+          "name": "EDU-402 Assessment Studio",
+          "level": 4
+        },
+        {
+          "id": "edu-403",
+          "kind": "room",
+          "name": "EDU-403 Practice Classroom",
+          "level": 4
+        },
+        {
+          "id": "edu-404",
+          "kind": "room",
+          "name": "EDU-404 Microteaching Lab",
+          "level": 4
+        },
+        {
+          "id": "edu-405",
+          "kind": "room",
+          "name": "EDU-405 Curriculum Resource Room",
+          "level": 4
+        },
+        {
+          "id": "edu-406",
+          "kind": "room",
+          "name": "EDU-406 Faculty and Staff Workroom",
+          "level": 4
+        },
+        {
+          "id": "edu-407",
+          "kind": "bathroom",
+          "name": "EDU-407 Male Comfort Room",
+          "level": 4,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "edu-408",
+          "kind": "bathroom",
+          "name": "EDU-408 Female Comfort Room",
+          "level": 4,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "mat",
+      "name": "Math Hall",
+      "type": "modern",
+      "rotation": 0,
+      "x": 300,
+      "y": 150,
+      "width": 92,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "mat-101",
+          "kind": "room",
+          "name": "MAT-101 Mathematics Office",
+          "level": 1
+        },
+        {
+          "id": "mat-102",
+          "kind": "room",
+          "name": "MAT-102 Mathematics Lab",
+          "level": 1
+        },
+        {
+          "id": "mat-103",
+          "kind": "room",
+          "name": "MAT-103 Statistics Lab",
+          "level": 1
+        },
+        {
+          "id": "mat-104",
+          "kind": "room",
+          "name": "MAT-104 Tutoring Room",
+          "level": 1
+        },
+        {
+          "id": "mat-105",
+          "kind": "room",
+          "name": "MAT-105 Problem Solving Studio",
+          "level": 1
+        },
+        {
+          "id": "mat-106",
+          "kind": "room",
+          "name": "MAT-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "mat-107",
+          "kind": "bathroom",
+          "name": "MAT-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "mat-108",
+          "kind": "bathroom",
+          "name": "MAT-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "mat-109",
+          "kind": "bathroom",
+          "name": "MAT-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "mat-110",
+          "kind": "stall",
+          "name": "MAT-110 Books and Stationery Stall",
+          "level": 1,
+          "stallType": "Books and Stationery",
+          "frontage": 50
+        },
+        {
+          "id": "mat-201",
+          "kind": "room",
+          "name": "MAT-201 Mathematics Office",
+          "level": 2
+        },
+        {
+          "id": "mat-202",
+          "kind": "room",
+          "name": "MAT-202 Tutoring Room",
+          "level": 2
+        },
+        {
+          "id": "mat-203",
+          "kind": "room",
+          "name": "MAT-203 Problem Solving Studio",
+          "level": 2
+        },
+        {
+          "id": "mat-204",
+          "kind": "room",
+          "name": "MAT-204 Data Visualization Lab",
+          "level": 2
+        },
+        {
+          "id": "mat-205",
+          "kind": "room",
+          "name": "MAT-205 Faculty Seminar Room",
+          "level": 2
+        },
+        {
+          "id": "mat-206",
+          "kind": "room",
+          "name": "MAT-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "mat-207",
+          "kind": "bathroom",
+          "name": "MAT-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "mat-208",
+          "kind": "bathroom",
+          "name": "MAT-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "mat-301",
+          "kind": "room",
+          "name": "MAT-301 Mathematics Office",
+          "level": 3
+        },
+        {
+          "id": "mat-302",
+          "kind": "room",
+          "name": "MAT-302 Data Visualization Lab",
+          "level": 3
+        },
+        {
+          "id": "mat-303",
+          "kind": "room",
+          "name": "MAT-303 Faculty Seminar Room",
+          "level": 3
+        },
+        {
+          "id": "mat-304",
+          "kind": "room",
+          "name": "MAT-304 Research Office",
+          "level": 3
+        },
+        {
+          "id": "mat-305",
+          "kind": "room",
+          "name": "MAT-305 Lecture Room",
+          "level": 3
+        },
+        {
+          "id": "mat-306",
+          "kind": "room",
+          "name": "MAT-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "mat-307",
+          "kind": "bathroom",
+          "name": "MAT-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "mat-308",
+          "kind": "bathroom",
+          "name": "MAT-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "hum",
+      "name": "Humanities Hall",
+      "type": "gabled",
+      "rotation": 0,
+      "x": 450,
+      "y": 150,
+      "width": 96,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        },
+        {
+          "level": 4,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "hum-101",
+          "kind": "room",
+          "name": "HUM-101 Humanities Office",
+          "level": 1
+        },
+        {
+          "id": "hum-102",
+          "kind": "room",
+          "name": "HUM-102 History Seminar Room",
+          "level": 1
+        },
+        {
+          "id": "hum-103",
+          "kind": "room",
+          "name": "HUM-103 Philosophy Room",
+          "level": 1
+        },
+        {
+          "id": "hum-104",
+          "kind": "room",
+          "name": "HUM-104 Cultural Studies Lab",
+          "level": 1
+        },
+        {
+          "id": "hum-105",
+          "kind": "room",
+          "name": "HUM-105 Literature Room",
+          "level": 1
+        },
+        {
+          "id": "hum-106",
+          "kind": "room",
+          "name": "HUM-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "hum-107",
+          "kind": "bathroom",
+          "name": "HUM-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "hum-108",
+          "kind": "bathroom",
+          "name": "HUM-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "hum-109",
+          "kind": "bathroom",
+          "name": "HUM-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "hum-110",
+          "kind": "stall",
+          "name": "HUM-110 Books Stall",
+          "level": 1,
+          "stallType": "Books",
+          "frontage": 50
+        },
+        {
+          "id": "hum-201",
+          "kind": "room",
+          "name": "HUM-201 Humanities Office",
+          "level": 2
+        },
+        {
+          "id": "hum-202",
+          "kind": "room",
+          "name": "HUM-202 Cultural Studies Lab",
+          "level": 2
+        },
+        {
+          "id": "hum-203",
+          "kind": "room",
+          "name": "HUM-203 Literature Room",
+          "level": 2
+        },
+        {
+          "id": "hum-204",
+          "kind": "room",
+          "name": "HUM-204 Digital Humanities Lab",
+          "level": 2
+        },
+        {
+          "id": "hum-205",
+          "kind": "room",
+          "name": "HUM-205 Archive Reading Room",
+          "level": 2
+        },
+        {
+          "id": "hum-206",
+          "kind": "room",
+          "name": "HUM-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "hum-207",
+          "kind": "bathroom",
+          "name": "HUM-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "hum-208",
+          "kind": "bathroom",
+          "name": "HUM-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "hum-301",
+          "kind": "room",
+          "name": "HUM-301 Humanities Office",
+          "level": 3
+        },
+        {
+          "id": "hum-302",
+          "kind": "room",
+          "name": "HUM-302 Digital Humanities Lab",
+          "level": 3
+        },
+        {
+          "id": "hum-303",
+          "kind": "room",
+          "name": "HUM-303 Archive Reading Room",
+          "level": 3
+        },
+        {
+          "id": "hum-304",
+          "kind": "room",
+          "name": "HUM-304 Faculty Seminar Room",
+          "level": 3
+        },
+        {
+          "id": "hum-305",
+          "kind": "room",
+          "name": "HUM-305 Lecture Hall",
+          "level": 3
+        },
+        {
+          "id": "hum-306",
+          "kind": "room",
+          "name": "HUM-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "hum-307",
+          "kind": "bathroom",
+          "name": "HUM-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "hum-308",
+          "kind": "bathroom",
+          "name": "HUM-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "hum-401",
+          "kind": "room",
+          "name": "HUM-401 Humanities Office",
+          "level": 4
+        },
+        {
+          "id": "hum-402",
+          "kind": "room",
+          "name": "HUM-402 Faculty Seminar Room",
+          "level": 4
+        },
+        {
+          "id": "hum-403",
+          "kind": "room",
+          "name": "HUM-403 Lecture Hall",
+          "level": 4
+        },
+        {
+          "id": "hum-404",
+          "kind": "room",
+          "name": "HUM-404 History Seminar Room",
+          "level": 4
+        },
+        {
+          "id": "hum-405",
+          "kind": "room",
+          "name": "HUM-405 Philosophy Room",
+          "level": 4
+        },
+        {
+          "id": "hum-406",
+          "kind": "room",
+          "name": "HUM-406 Faculty and Staff Workroom",
+          "level": 4
+        },
+        {
+          "id": "hum-407",
+          "kind": "bathroom",
+          "name": "HUM-407 Male Comfort Room",
+          "level": 4,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "hum-408",
+          "kind": "bathroom",
+          "name": "HUM-408 Female Comfort Room",
+          "level": 4,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "lan",
+      "name": "Language Center",
+      "type": "modern",
+      "rotation": 0,
+      "x": 600,
+      "y": 150,
+      "width": 88,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "lan-101",
+          "kind": "room",
+          "name": "LAN-101 Languages Office",
+          "level": 1
+        },
+        {
+          "id": "lan-102",
+          "kind": "room",
+          "name": "LAN-102 Language Lab 1",
+          "level": 1
+        },
+        {
+          "id": "lan-103",
+          "kind": "room",
+          "name": "LAN-103 Language Lab 2",
+          "level": 1
+        },
+        {
+          "id": "lan-104",
+          "kind": "room",
+          "name": "LAN-104 Conversation Room",
+          "level": 1
+        },
+        {
+          "id": "lan-105",
+          "kind": "room",
+          "name": "LAN-105 Translation Studio",
+          "level": 1
+        },
+        {
+          "id": "lan-106",
+          "kind": "room",
+          "name": "LAN-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "lan-107",
+          "kind": "bathroom",
+          "name": "LAN-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lan-108",
+          "kind": "bathroom",
+          "name": "LAN-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lan-109",
+          "kind": "bathroom",
+          "name": "LAN-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "lan-110",
+          "kind": "stall",
+          "name": "LAN-110 Language Materials Stall",
+          "level": 1,
+          "stallType": "Language Materials",
+          "frontage": 50
+        },
+        {
+          "id": "lan-201",
+          "kind": "room",
+          "name": "LAN-201 Languages Office",
+          "level": 2
+        },
+        {
+          "id": "lan-202",
+          "kind": "room",
+          "name": "LAN-202 Conversation Room",
+          "level": 2
+        },
+        {
+          "id": "lan-203",
+          "kind": "room",
+          "name": "LAN-203 Translation Studio",
+          "level": 2
+        },
+        {
+          "id": "lan-204",
+          "kind": "room",
+          "name": "LAN-204 Listening Lab",
+          "level": 2
+        },
+        {
+          "id": "lan-205",
+          "kind": "room",
+          "name": "LAN-205 Writing Center",
+          "level": 2
+        },
+        {
+          "id": "lan-206",
+          "kind": "room",
+          "name": "LAN-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "lan-207",
+          "kind": "bathroom",
+          "name": "LAN-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lan-208",
+          "kind": "bathroom",
+          "name": "LAN-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lan-301",
+          "kind": "room",
+          "name": "LAN-301 Languages Office",
+          "level": 3
+        },
+        {
+          "id": "lan-302",
+          "kind": "room",
+          "name": "LAN-302 Listening Lab",
+          "level": 3
+        },
+        {
+          "id": "lan-303",
+          "kind": "room",
+          "name": "LAN-303 Writing Center",
+          "level": 3
+        },
+        {
+          "id": "lan-304",
+          "kind": "room",
+          "name": "LAN-304 Speech Practice Room",
+          "level": 3
+        },
+        {
+          "id": "lan-305",
+          "kind": "room",
+          "name": "LAN-305 Language Resource Room",
+          "level": 3
+        },
+        {
+          "id": "lan-306",
+          "kind": "room",
+          "name": "LAN-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "lan-307",
+          "kind": "bathroom",
+          "name": "LAN-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lan-308",
+          "kind": "bathroom",
+          "name": "LAN-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "name": "Law Center",
+      "type": "gabled",
+      "rotation": 0,
+      "x": 750,
+      "y": 150,
+      "width": 92,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "law-101",
+          "kind": "room",
+          "name": "LAW-101 Law and Governance Office",
+          "level": 1
+        },
+        {
+          "id": "law-102",
+          "kind": "room",
+          "name": "LAW-102 Moot Court",
+          "level": 1
+        },
+        {
+          "id": "law-103",
+          "kind": "room",
+          "name": "LAW-103 Legal Research Room",
+          "level": 1
+        },
+        {
+          "id": "law-104",
+          "kind": "room",
+          "name": "LAW-104 Public Policy Lab",
+          "level": 1
+        },
+        {
+          "id": "law-105",
+          "kind": "room",
+          "name": "LAW-105 Case Reading Room",
+          "level": 1
+        },
+        {
+          "id": "law-106",
+          "kind": "room",
+          "name": "LAW-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "law-107",
+          "kind": "bathroom",
+          "name": "LAW-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "law-108",
+          "kind": "bathroom",
+          "name": "LAW-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "law-109",
+          "kind": "bathroom",
+          "name": "LAW-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "law-110",
+          "kind": "stall",
+          "name": "LAW-110 Legal Publications Stall",
+          "level": 1,
+          "stallType": "Legal Publications",
+          "frontage": 50
+        },
+        {
+          "id": "law-201",
+          "kind": "room",
+          "name": "LAW-201 Law and Governance Office",
+          "level": 2
+        },
+        {
+          "id": "law-202",
+          "kind": "room",
+          "name": "LAW-202 Public Policy Lab",
+          "level": 2
+        },
+        {
+          "id": "law-203",
+          "kind": "room",
+          "name": "LAW-203 Case Reading Room",
+          "level": 2
+        },
+        {
+          "id": "law-204",
+          "kind": "room",
+          "name": "LAW-204 Debate Chamber",
+          "level": 2
+        },
+        {
+          "id": "law-205",
+          "kind": "room",
+          "name": "LAW-205 Law Clinic",
+          "level": 2
+        },
+        {
+          "id": "law-206",
+          "kind": "room",
+          "name": "LAW-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "law-207",
+          "kind": "bathroom",
+          "name": "LAW-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "law-208",
+          "kind": "bathroom",
+          "name": "LAW-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "law-301",
+          "kind": "room",
+          "name": "LAW-301 Law and Governance Office",
+          "level": 3
+        },
+        {
+          "id": "law-302",
+          "kind": "room",
+          "name": "LAW-302 Debate Chamber",
+          "level": 3
+        },
+        {
+          "id": "law-303",
+          "kind": "room",
+          "name": "LAW-303 Law Clinic",
+          "level": 3
+        },
+        {
+          "id": "law-304",
+          "kind": "room",
+          "name": "LAW-304 Faculty Conference Room",
+          "level": 3
+        },
+        {
+          "id": "law-305",
+          "kind": "room",
+          "name": "LAW-305 Legislative Archive",
+          "level": 3
+        },
+        {
+          "id": "law-306",
+          "kind": "room",
+          "name": "LAW-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "law-307",
+          "kind": "bathroom",
+          "name": "LAW-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "law-308",
+          "kind": "bathroom",
+          "name": "LAW-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "grd",
+      "name": "Graduate Center",
+      "type": "modern",
+      "rotation": 0,
+      "x": 900,
+      "y": 150,
+      "width": 96,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        },
+        {
+          "level": 4,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "grd-101",
+          "kind": "room",
+          "name": "GRD-101 Graduate Studies Office",
+          "level": 1
+        },
+        {
+          "id": "grd-102",
+          "kind": "room",
+          "name": "GRD-102 Thesis Consultation Room",
+          "level": 1
+        },
+        {
+          "id": "grd-103",
+          "kind": "room",
+          "name": "GRD-103 Graduate Reading Room",
+          "level": 1
+        },
+        {
+          "id": "grd-104",
+          "kind": "room",
+          "name": "GRD-104 Research Methods Lab",
+          "level": 1
+        },
+        {
+          "id": "grd-105",
+          "kind": "room",
+          "name": "GRD-105 Proposal Room",
+          "level": 1
+        },
+        {
+          "id": "grd-106",
+          "kind": "room",
+          "name": "GRD-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "grd-107",
+          "kind": "bathroom",
+          "name": "GRD-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "grd-108",
+          "kind": "bathroom",
+          "name": "GRD-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "grd-109",
+          "kind": "bathroom",
+          "name": "GRD-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "grd-110",
+          "kind": "stall",
+          "name": "GRD-110 Research Printing Stall",
+          "level": 1,
+          "stallType": "Research Printing",
+          "frontage": 50
+        },
+        {
+          "id": "grd-201",
+          "kind": "room",
+          "name": "GRD-201 Graduate Studies Office",
+          "level": 2
+        },
+        {
+          "id": "grd-202",
+          "kind": "room",
+          "name": "GRD-202 Research Methods Lab",
+          "level": 2
+        },
+        {
+          "id": "grd-203",
+          "kind": "room",
+          "name": "GRD-203 Proposal Room",
+          "level": 2
+        },
+        {
+          "id": "grd-204",
+          "kind": "room",
+          "name": "GRD-204 Interdisciplinary Studio",
+          "level": 2
+        },
+        {
+          "id": "grd-205",
+          "kind": "room",
+          "name": "GRD-205 Faculty Adviser Office",
+          "level": 2
+        },
+        {
+          "id": "grd-206",
+          "kind": "room",
+          "name": "GRD-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "grd-207",
+          "kind": "bathroom",
+          "name": "GRD-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "grd-208",
+          "kind": "bathroom",
+          "name": "GRD-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "grd-301",
+          "kind": "room",
+          "name": "GRD-301 Graduate Studies Office",
+          "level": 3
+        },
+        {
+          "id": "grd-302",
+          "kind": "room",
+          "name": "GRD-302 Interdisciplinary Studio",
+          "level": 3
+        },
+        {
+          "id": "grd-303",
+          "kind": "room",
+          "name": "GRD-303 Faculty Adviser Office",
+          "level": 3
+        },
+        {
+          "id": "grd-304",
+          "kind": "room",
+          "name": "GRD-304 Defense Room",
+          "level": 3
+        },
+        {
+          "id": "grd-305",
+          "kind": "room",
+          "name": "GRD-305 Graduate Commons",
+          "level": 3
+        },
+        {
+          "id": "grd-306",
+          "kind": "room",
+          "name": "GRD-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "grd-307",
+          "kind": "bathroom",
+          "name": "GRD-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "grd-308",
+          "kind": "bathroom",
+          "name": "GRD-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "grd-401",
+          "kind": "room",
+          "name": "GRD-401 Graduate Studies Office",
+          "level": 4
+        },
+        {
+          "id": "grd-402",
+          "kind": "room",
+          "name": "GRD-402 Defense Room",
+          "level": 4
+        },
+        {
+          "id": "grd-403",
+          "kind": "room",
+          "name": "GRD-403 Graduate Commons",
+          "level": 4
+        },
+        {
+          "id": "grd-404",
+          "kind": "room",
+          "name": "GRD-404 Thesis Consultation Room",
+          "level": 4
+        },
+        {
+          "id": "grd-405",
+          "kind": "room",
+          "name": "GRD-405 Graduate Reading Room",
+          "level": 4
+        },
+        {
+          "id": "grd-406",
+          "kind": "room",
+          "name": "GRD-406 Faculty and Staff Workroom",
+          "level": 4
+        },
+        {
+          "id": "grd-407",
+          "kind": "bathroom",
+          "name": "GRD-407 Male Comfort Room",
+          "level": 4,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "grd-408",
+          "kind": "bathroom",
+          "name": "GRD-408 Female Comfort Room",
+          "level": 4,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "res",
+      "name": "Research Center",
+      "type": "modern",
+      "rotation": 0,
+      "x": 1050,
+      "y": 150,
+      "width": 88,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        },
+        {
+          "level": 4,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "res-101",
+          "kind": "room",
+          "name": "RES-101 Research Services Office",
+          "level": 1
+        },
+        {
+          "id": "res-102",
+          "kind": "room",
+          "name": "RES-102 Research Lab 1",
+          "level": 1
+        },
+        {
+          "id": "res-103",
+          "kind": "room",
+          "name": "RES-103 Research Lab 2",
+          "level": 1
+        },
+        {
+          "id": "res-104",
+          "kind": "room",
+          "name": "RES-104 Data Analysis Suite",
+          "level": 1
+        },
+        {
+          "id": "res-105",
+          "kind": "room",
+          "name": "RES-105 Instrument Room",
+          "level": 1
+        },
+        {
+          "id": "res-106",
+          "kind": "room",
+          "name": "RES-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "res-107",
+          "kind": "bathroom",
+          "name": "RES-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "res-108",
+          "kind": "bathroom",
+          "name": "RES-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "res-109",
+          "kind": "bathroom",
+          "name": "RES-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "res-110",
+          "kind": "stall",
+          "name": "RES-110 Laboratory Supplies Stall",
+          "level": 1,
+          "stallType": "Laboratory Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "res-201",
+          "kind": "room",
+          "name": "RES-201 Research Services Office",
+          "level": 2
+        },
+        {
+          "id": "res-202",
+          "kind": "room",
+          "name": "RES-202 Data Analysis Suite",
+          "level": 2
+        },
+        {
+          "id": "res-203",
+          "kind": "room",
+          "name": "RES-203 Instrument Room",
+          "level": 2
+        },
+        {
+          "id": "res-204",
+          "kind": "room",
+          "name": "RES-204 Project Collaboration Room",
+          "level": 2
+        },
+        {
+          "id": "res-205",
+          "kind": "room",
+          "name": "RES-205 Research Office",
+          "level": 2
+        },
+        {
+          "id": "res-206",
+          "kind": "room",
+          "name": "RES-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "res-207",
+          "kind": "bathroom",
+          "name": "RES-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "res-208",
+          "kind": "bathroom",
+          "name": "RES-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "res-301",
+          "kind": "room",
+          "name": "RES-301 Research Services Office",
+          "level": 3
+        },
+        {
+          "id": "res-302",
+          "kind": "room",
+          "name": "RES-302 Project Collaboration Room",
+          "level": 3
+        },
+        {
+          "id": "res-303",
+          "kind": "room",
+          "name": "RES-303 Research Office",
+          "level": 3
+        },
+        {
+          "id": "res-304",
+          "kind": "room",
+          "name": "RES-304 Seminar Room",
+          "level": 3
+        },
+        {
+          "id": "res-305",
+          "kind": "room",
+          "name": "RES-305 Prototype Studio",
+          "level": 3
+        },
+        {
+          "id": "res-306",
+          "kind": "room",
+          "name": "RES-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "res-307",
+          "kind": "bathroom",
+          "name": "RES-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "res-308",
+          "kind": "bathroom",
+          "name": "RES-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "res-401",
+          "kind": "room",
+          "name": "RES-401 Research Services Office",
+          "level": 4
+        },
+        {
+          "id": "res-402",
+          "kind": "room",
+          "name": "RES-402 Seminar Room",
+          "level": 4
+        },
+        {
+          "id": "res-403",
+          "kind": "room",
+          "name": "RES-403 Prototype Studio",
+          "level": 4
+        },
+        {
+          "id": "res-404",
+          "kind": "room",
+          "name": "RES-404 Research Lab 1",
+          "level": 4
+        },
+        {
+          "id": "res-405",
+          "kind": "room",
+          "name": "RES-405 Research Lab 2",
+          "level": 4
+        },
+        {
+          "id": "res-406",
+          "kind": "room",
+          "name": "RES-406 Faculty and Staff Workroom",
+          "level": 4
+        },
+        {
+          "id": "res-407",
+          "kind": "bathroom",
+          "name": "RES-407 Male Comfort Room",
+          "level": 4,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "res-408",
+          "kind": "bathroom",
+          "name": "RES-408 Female Comfort Room",
+          "level": 4,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "com",
+      "name": "Media Center",
+      "type": "gabled",
+      "rotation": 0,
+      "x": 0,
+      "y": 300,
+      "width": 92,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "com-101",
+          "kind": "room",
+          "name": "COM-101 Communications Office",
+          "level": 1
+        },
+        {
+          "id": "com-102",
+          "kind": "room",
+          "name": "COM-102 Broadcast Studio",
+          "level": 1
+        },
+        {
+          "id": "com-103",
+          "kind": "room",
+          "name": "COM-103 Podcast Room",
+          "level": 1
+        },
+        {
+          "id": "com-104",
+          "kind": "room",
+          "name": "COM-104 Newsroom",
+          "level": 1
+        },
+        {
+          "id": "com-105",
+          "kind": "room",
+          "name": "COM-105 Editing Suite",
+          "level": 1
+        },
+        {
+          "id": "com-106",
+          "kind": "room",
+          "name": "COM-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "com-107",
+          "kind": "bathroom",
+          "name": "COM-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "com-108",
+          "kind": "bathroom",
+          "name": "COM-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "com-109",
+          "kind": "bathroom",
+          "name": "COM-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "com-110",
+          "kind": "stall",
+          "name": "COM-110 Media Supplies Stall",
+          "level": 1,
+          "stallType": "Media Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "com-201",
+          "kind": "room",
+          "name": "COM-201 Communications Office",
+          "level": 2
+        },
+        {
+          "id": "com-202",
+          "kind": "room",
+          "name": "COM-202 Newsroom",
+          "level": 2
+        },
+        {
+          "id": "com-203",
+          "kind": "room",
+          "name": "COM-203 Editing Suite",
+          "level": 2
+        },
+        {
+          "id": "com-204",
+          "kind": "room",
+          "name": "COM-204 Media Archive",
+          "level": 2
+        },
+        {
+          "id": "com-205",
+          "kind": "room",
+          "name": "COM-205 Interview Studio",
+          "level": 2
+        },
+        {
+          "id": "com-206",
+          "kind": "room",
+          "name": "COM-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "com-207",
+          "kind": "bathroom",
+          "name": "COM-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "com-208",
+          "kind": "bathroom",
+          "name": "COM-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "com-301",
+          "kind": "room",
+          "name": "COM-301 Communications Office",
+          "level": 3
+        },
+        {
+          "id": "com-302",
+          "kind": "room",
+          "name": "COM-302 Media Archive",
+          "level": 3
+        },
+        {
+          "id": "com-303",
+          "kind": "room",
+          "name": "COM-303 Interview Studio",
+          "level": 3
+        },
+        {
+          "id": "com-304",
+          "kind": "room",
+          "name": "COM-304 Production Control Room",
+          "level": 3
+        },
+        {
+          "id": "com-305",
+          "kind": "room",
+          "name": "COM-305 Faculty Office",
+          "level": 3
+        },
+        {
+          "id": "com-306",
+          "kind": "room",
+          "name": "COM-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "com-307",
+          "kind": "bathroom",
+          "name": "COM-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "com-308",
+          "kind": "bathroom",
+          "name": "COM-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "dsg",
+      "name": "Design Workshop",
+      "type": "modern",
+      "rotation": 0,
+      "x": 150,
+      "y": 300,
+      "width": 96,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "dsg-101",
+          "kind": "room",
+          "name": "DSG-101 Design Office",
+          "level": 1
+        },
+        {
+          "id": "dsg-102",
+          "kind": "room",
+          "name": "DSG-102 Product Design Studio",
+          "level": 1
+        },
+        {
+          "id": "dsg-103",
+          "kind": "room",
+          "name": "DSG-103 Graphic Design Lab",
+          "level": 1
+        },
+        {
+          "id": "dsg-104",
+          "kind": "room",
+          "name": "DSG-104 Prototype Workshop",
+          "level": 1
+        },
+        {
+          "id": "dsg-105",
+          "kind": "room",
+          "name": "DSG-105 Materials Library",
+          "level": 1
+        },
+        {
+          "id": "dsg-106",
+          "kind": "room",
+          "name": "DSG-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "dsg-107",
+          "kind": "bathroom",
+          "name": "DSG-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "dsg-108",
+          "kind": "bathroom",
+          "name": "DSG-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "dsg-109",
+          "kind": "bathroom",
+          "name": "DSG-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "dsg-110",
+          "kind": "stall",
+          "name": "DSG-110 Art Supplies Stall",
+          "level": 1,
+          "stallType": "Art Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "dsg-201",
+          "kind": "room",
+          "name": "DSG-201 Design Office",
+          "level": 2
+        },
+        {
+          "id": "dsg-202",
+          "kind": "room",
+          "name": "DSG-202 Prototype Workshop",
+          "level": 2
+        },
+        {
+          "id": "dsg-203",
+          "kind": "room",
+          "name": "DSG-203 Materials Library",
+          "level": 2
+        },
+        {
+          "id": "dsg-204",
+          "kind": "room",
+          "name": "DSG-204 Critique Room",
+          "level": 2
+        },
+        {
+          "id": "dsg-205",
+          "kind": "room",
+          "name": "DSG-205 Digital Fabrication Lab",
+          "level": 2
+        },
+        {
+          "id": "dsg-206",
+          "kind": "room",
+          "name": "DSG-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "dsg-207",
+          "kind": "bathroom",
+          "name": "DSG-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "dsg-208",
+          "kind": "bathroom",
+          "name": "DSG-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "dsg-301",
+          "kind": "room",
+          "name": "DSG-301 Design Office",
+          "level": 3
+        },
+        {
+          "id": "dsg-302",
+          "kind": "room",
+          "name": "DSG-302 Critique Room",
+          "level": 3
+        },
+        {
+          "id": "dsg-303",
+          "kind": "room",
+          "name": "DSG-303 Digital Fabrication Lab",
+          "level": 3
+        },
+        {
+          "id": "dsg-304",
+          "kind": "room",
+          "name": "DSG-304 Project Studio",
+          "level": 3
+        },
+        {
+          "id": "dsg-305",
+          "kind": "room",
+          "name": "DSG-305 Model Room",
+          "level": 3
+        },
+        {
+          "id": "dsg-306",
+          "kind": "room",
+          "name": "DSG-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "dsg-307",
+          "kind": "bathroom",
+          "name": "DSG-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "dsg-308",
+          "kind": "bathroom",
+          "name": "DSG-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "agr",
+      "name": "Agriculture Center",
+      "type": "modern",
+      "rotation": 0,
+      "x": 300,
+      "y": 300,
+      "width": 88,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "agr-101",
+          "kind": "room",
+          "name": "AGR-101 Agriculture Office",
+          "level": 1
+        },
+        {
+          "id": "agr-102",
+          "kind": "room",
+          "name": "AGR-102 Crop Science Lab",
+          "level": 1
+        },
+        {
+          "id": "agr-103",
+          "kind": "room",
+          "name": "AGR-103 Soil Testing Room",
+          "level": 1
+        },
+        {
+          "id": "agr-104",
+          "kind": "room",
+          "name": "AGR-104 Seed Library",
+          "level": 1
+        },
+        {
+          "id": "agr-105",
+          "kind": "room",
+          "name": "AGR-105 Farm Systems Studio",
+          "level": 1
+        },
+        {
+          "id": "agr-106",
+          "kind": "room",
+          "name": "AGR-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "agr-107",
+          "kind": "bathroom",
+          "name": "AGR-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "agr-108",
+          "kind": "bathroom",
+          "name": "AGR-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "agr-109",
+          "kind": "bathroom",
+          "name": "AGR-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "agr-110",
+          "kind": "stall",
+          "name": "AGR-110 Agricultural Supplies Stall",
+          "level": 1,
+          "stallType": "Agricultural Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "agr-201",
+          "kind": "room",
+          "name": "AGR-201 Agriculture Office",
+          "level": 2
+        },
+        {
+          "id": "agr-202",
+          "kind": "room",
+          "name": "AGR-202 Seed Library",
+          "level": 2
+        },
+        {
+          "id": "agr-203",
+          "kind": "room",
+          "name": "AGR-203 Farm Systems Studio",
+          "level": 2
+        },
+        {
+          "id": "agr-204",
+          "kind": "room",
+          "name": "AGR-204 Plant Health Lab",
+          "level": 2
+        },
+        {
+          "id": "agr-205",
+          "kind": "room",
+          "name": "AGR-205 Field Research Office",
+          "level": 2
+        },
+        {
+          "id": "agr-206",
+          "kind": "room",
+          "name": "AGR-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "agr-207",
+          "kind": "bathroom",
+          "name": "AGR-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "agr-208",
+          "kind": "bathroom",
+          "name": "AGR-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "agr-301",
+          "kind": "room",
+          "name": "AGR-301 Agriculture Office",
+          "level": 3
+        },
+        {
+          "id": "agr-302",
+          "kind": "room",
+          "name": "AGR-302 Plant Health Lab",
+          "level": 3
+        },
+        {
+          "id": "agr-303",
+          "kind": "room",
+          "name": "AGR-303 Field Research Office",
+          "level": 3
+        },
+        {
+          "id": "agr-304",
+          "kind": "room",
+          "name": "AGR-304 Greenhouse Classroom",
+          "level": 3
+        },
+        {
+          "id": "agr-305",
+          "kind": "room",
+          "name": "AGR-305 Food Science Lab",
+          "level": 3
+        },
+        {
+          "id": "agr-306",
+          "kind": "room",
+          "name": "AGR-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "agr-307",
+          "kind": "bathroom",
+          "name": "AGR-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "agr-308",
+          "kind": "bathroom",
+          "name": "AGR-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "env",
+      "name": "Environment Center",
+      "type": "gabled",
+      "rotation": 0,
+      "x": 450,
+      "y": 300,
+      "width": 92,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "env-101",
+          "kind": "room",
+          "name": "ENV-101 Environmental Sciences Office",
+          "level": 1
+        },
+        {
+          "id": "env-102",
+          "kind": "room",
+          "name": "ENV-102 Ecology Lab",
+          "level": 1
+        },
+        {
+          "id": "env-103",
+          "kind": "room",
+          "name": "ENV-103 Water Quality Lab",
+          "level": 1
+        },
+        {
+          "id": "env-104",
+          "kind": "room",
+          "name": "ENV-104 Climate Data Room",
+          "level": 1
+        },
+        {
+          "id": "env-105",
+          "kind": "room",
+          "name": "ENV-105 Conservation Studio",
+          "level": 1
+        },
+        {
+          "id": "env-106",
+          "kind": "room",
+          "name": "ENV-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "env-107",
+          "kind": "bathroom",
+          "name": "ENV-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "env-108",
+          "kind": "bathroom",
+          "name": "ENV-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "env-109",
+          "kind": "bathroom",
+          "name": "ENV-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "env-110",
+          "kind": "stall",
+          "name": "ENV-110 Field Supplies Stall",
+          "level": 1,
+          "stallType": "Field Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "env-201",
+          "kind": "room",
+          "name": "ENV-201 Environmental Sciences Office",
+          "level": 2
+        },
+        {
+          "id": "env-202",
+          "kind": "room",
+          "name": "ENV-202 Climate Data Room",
+          "level": 2
+        },
+        {
+          "id": "env-203",
+          "kind": "room",
+          "name": "ENV-203 Conservation Studio",
+          "level": 2
+        },
+        {
+          "id": "env-204",
+          "kind": "room",
+          "name": "ENV-204 Geology Lab",
+          "level": 2
+        },
+        {
+          "id": "env-205",
+          "kind": "room",
+          "name": "ENV-205 Field Equipment Room",
+          "level": 2
+        },
+        {
+          "id": "env-206",
+          "kind": "room",
+          "name": "ENV-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "env-207",
+          "kind": "bathroom",
+          "name": "ENV-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "env-208",
+          "kind": "bathroom",
+          "name": "ENV-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "env-301",
+          "kind": "room",
+          "name": "ENV-301 Environmental Sciences Office",
+          "level": 3
+        },
+        {
+          "id": "env-302",
+          "kind": "room",
+          "name": "ENV-302 Geology Lab",
+          "level": 3
+        },
+        {
+          "id": "env-303",
+          "kind": "room",
+          "name": "ENV-303 Field Equipment Room",
+          "level": 3
+        },
+        {
+          "id": "env-304",
+          "kind": "room",
+          "name": "ENV-304 Environmental Analysis Lab",
+          "level": 3
+        },
+        {
+          "id": "env-305",
+          "kind": "room",
+          "name": "ENV-305 Research Seminar Room",
+          "level": 3
+        },
+        {
+          "id": "env-306",
+          "kind": "room",
+          "name": "ENV-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "env-307",
+          "kind": "bathroom",
+          "name": "ENV-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "env-308",
+          "kind": "bathroom",
+          "name": "ENV-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "arc",
+      "name": "Architecture Studio",
+      "type": "gabled",
+      "rotation": 0,
+      "x": 600,
+      "y": 300,
+      "width": 96,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        },
+        {
+          "level": 4,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "arc-101",
+          "kind": "room",
+          "name": "ARC-101 Architecture Office",
+          "level": 1
+        },
+        {
+          "id": "arc-102",
+          "kind": "room",
+          "name": "ARC-102 Architecture Studio 1",
+          "level": 1
+        },
+        {
+          "id": "arc-103",
+          "kind": "room",
+          "name": "ARC-103 Architecture Studio 2",
+          "level": 1
+        },
+        {
+          "id": "arc-104",
+          "kind": "room",
+          "name": "ARC-104 Model Workshop",
+          "level": 1
+        },
+        {
+          "id": "arc-105",
+          "kind": "room",
+          "name": "ARC-105 Materials Library",
+          "level": 1
+        },
+        {
+          "id": "arc-106",
+          "kind": "room",
+          "name": "ARC-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "arc-107",
+          "kind": "bathroom",
+          "name": "ARC-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "arc-108",
+          "kind": "bathroom",
+          "name": "ARC-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "arc-109",
+          "kind": "bathroom",
+          "name": "ARC-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "arc-110",
+          "kind": "stall",
+          "name": "ARC-110 Model Making Supplies Stall",
+          "level": 1,
+          "stallType": "Model Making Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "arc-201",
+          "kind": "room",
+          "name": "ARC-201 Architecture Office",
+          "level": 2
+        },
+        {
+          "id": "arc-202",
+          "kind": "room",
+          "name": "ARC-202 Model Workshop",
+          "level": 2
+        },
+        {
+          "id": "arc-203",
+          "kind": "room",
+          "name": "ARC-203 Materials Library",
+          "level": 2
+        },
+        {
+          "id": "arc-204",
+          "kind": "room",
+          "name": "ARC-204 Building Systems Lab",
+          "level": 2
+        },
+        {
+          "id": "arc-205",
+          "kind": "room",
+          "name": "ARC-205 Design Critique Room",
+          "level": 2
+        },
+        {
+          "id": "arc-206",
+          "kind": "room",
+          "name": "ARC-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "arc-207",
+          "kind": "bathroom",
+          "name": "ARC-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "arc-208",
+          "kind": "bathroom",
+          "name": "ARC-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "arc-301",
+          "kind": "room",
+          "name": "ARC-301 Architecture Office",
+          "level": 3
+        },
+        {
+          "id": "arc-302",
+          "kind": "room",
+          "name": "ARC-302 Building Systems Lab",
+          "level": 3
+        },
+        {
+          "id": "arc-303",
+          "kind": "room",
+          "name": "ARC-303 Design Critique Room",
+          "level": 3
+        },
+        {
+          "id": "arc-304",
+          "kind": "room",
+          "name": "ARC-304 Digital Modeling Lab",
+          "level": 3
+        },
+        {
+          "id": "arc-305",
+          "kind": "room",
+          "name": "ARC-305 Review Gallery",
+          "level": 3
+        },
+        {
+          "id": "arc-306",
+          "kind": "room",
+          "name": "ARC-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "arc-307",
+          "kind": "bathroom",
+          "name": "ARC-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "arc-308",
+          "kind": "bathroom",
+          "name": "ARC-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "arc-401",
+          "kind": "room",
+          "name": "ARC-401 Architecture Office",
+          "level": 4
+        },
+        {
+          "id": "arc-402",
+          "kind": "room",
+          "name": "ARC-402 Digital Modeling Lab",
+          "level": 4
+        },
+        {
+          "id": "arc-403",
+          "kind": "room",
+          "name": "ARC-403 Review Gallery",
+          "level": 4
+        },
+        {
+          "id": "arc-404",
+          "kind": "room",
+          "name": "ARC-404 Architecture Studio 1",
+          "level": 4
+        },
+        {
+          "id": "arc-405",
+          "kind": "room",
+          "name": "ARC-405 Architecture Studio 2",
+          "level": 4
+        },
+        {
+          "id": "arc-406",
+          "kind": "room",
+          "name": "ARC-406 Faculty and Staff Workroom",
+          "level": 4
+        },
+        {
+          "id": "arc-407",
+          "kind": "bathroom",
+          "name": "ARC-407 Male Comfort Room",
+          "level": 4,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "arc-408",
+          "kind": "bathroom",
+          "name": "ARC-408 Female Comfort Room",
+          "level": 4,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "inn",
+      "name": "Innovation Hub",
+      "type": "modern",
+      "rotation": 0,
+      "x": 750,
+      "y": 300,
+      "width": 88,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "inn-101",
+          "kind": "room",
+          "name": "INN-101 Innovation Programs Office",
+          "level": 1
+        },
+        {
+          "id": "inn-102",
+          "kind": "room",
+          "name": "INN-102 Maker Lab",
+          "level": 1
+        },
+        {
+          "id": "inn-103",
+          "kind": "room",
+          "name": "INN-103 Startup Studio",
+          "level": 1
+        },
+        {
+          "id": "inn-104",
+          "kind": "room",
+          "name": "INN-104 Rapid Prototyping Room",
+          "level": 1
+        },
+        {
+          "id": "inn-105",
+          "kind": "room",
+          "name": "INN-105 Project Collaboration Suite",
+          "level": 1
+        },
+        {
+          "id": "inn-106",
+          "kind": "room",
+          "name": "INN-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "inn-107",
+          "kind": "bathroom",
+          "name": "INN-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "inn-108",
+          "kind": "bathroom",
+          "name": "INN-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "inn-109",
+          "kind": "bathroom",
+          "name": "INN-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "inn-110",
+          "kind": "stall",
+          "name": "INN-110 Maker Supplies Stall",
+          "level": 1,
+          "stallType": "Maker Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "inn-201",
+          "kind": "room",
+          "name": "INN-201 Innovation Programs Office",
+          "level": 2
+        },
+        {
+          "id": "inn-202",
+          "kind": "room",
+          "name": "INN-202 Rapid Prototyping Room",
+          "level": 2
+        },
+        {
+          "id": "inn-203",
+          "kind": "room",
+          "name": "INN-203 Project Collaboration Suite",
+          "level": 2
+        },
+        {
+          "id": "inn-204",
+          "kind": "room",
+          "name": "INN-204 Technology Demo Lab",
+          "level": 2
+        },
+        {
+          "id": "inn-205",
+          "kind": "room",
+          "name": "INN-205 Venture Office",
+          "level": 2
+        },
+        {
+          "id": "inn-206",
+          "kind": "room",
+          "name": "INN-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "inn-207",
+          "kind": "bathroom",
+          "name": "INN-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "inn-208",
+          "kind": "bathroom",
+          "name": "INN-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "inn-301",
+          "kind": "room",
+          "name": "INN-301 Innovation Programs Office",
+          "level": 3
+        },
+        {
+          "id": "inn-302",
+          "kind": "room",
+          "name": "INN-302 Technology Demo Lab",
+          "level": 3
+        },
+        {
+          "id": "inn-303",
+          "kind": "room",
+          "name": "INN-303 Venture Office",
+          "level": 3
+        },
+        {
+          "id": "inn-304",
+          "kind": "room",
+          "name": "INN-304 Workshop Room",
+          "level": 3
+        },
+        {
+          "id": "inn-305",
+          "kind": "room",
+          "name": "INN-305 Pitch Room",
+          "level": 3
+        },
+        {
+          "id": "inn-306",
+          "kind": "room",
+          "name": "INN-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "inn-307",
+          "kind": "bathroom",
+          "name": "INN-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "inn-308",
+          "kind": "bathroom",
+          "name": "INN-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "per",
+      "name": "Performing Arts",
+      "type": "modern",
+      "rotation": 0,
+      "x": 900,
+      "y": 300,
+      "width": 92,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "per-101",
+          "kind": "room",
+          "name": "PER-101 Performing Arts Office",
+          "level": 1
+        },
+        {
+          "id": "per-102",
+          "kind": "room",
+          "name": "PER-102 Rehearsal Hall",
+          "level": 1
+        },
+        {
+          "id": "per-103",
+          "kind": "room",
+          "name": "PER-103 Black Box Theater",
+          "level": 1
+        },
+        {
+          "id": "per-104",
+          "kind": "room",
+          "name": "PER-104 Dance Studio",
+          "level": 1
+        },
+        {
+          "id": "per-105",
+          "kind": "room",
+          "name": "PER-105 Costume Workshop",
+          "level": 1
+        },
+        {
+          "id": "per-106",
+          "kind": "room",
+          "name": "PER-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "per-107",
+          "kind": "bathroom",
+          "name": "PER-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "per-108",
+          "kind": "bathroom",
+          "name": "PER-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "per-109",
+          "kind": "bathroom",
+          "name": "PER-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "per-110",
+          "kind": "stall",
+          "name": "PER-110 Concessions Stall",
+          "level": 1,
+          "stallType": "Concessions",
+          "frontage": 50
+        },
+        {
+          "id": "per-201",
+          "kind": "room",
+          "name": "PER-201 Performing Arts Office",
+          "level": 2
+        },
+        {
+          "id": "per-202",
+          "kind": "room",
+          "name": "PER-202 Dance Studio",
+          "level": 2
+        },
+        {
+          "id": "per-203",
+          "kind": "room",
+          "name": "PER-203 Costume Workshop",
+          "level": 2
+        },
+        {
+          "id": "per-204",
+          "kind": "room",
+          "name": "PER-204 Scenic Design Lab",
+          "level": 2
+        },
+        {
+          "id": "per-205",
+          "kind": "room",
+          "name": "PER-205 Music Practice Room",
+          "level": 2
+        },
+        {
+          "id": "per-206",
+          "kind": "room",
+          "name": "PER-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "per-207",
+          "kind": "bathroom",
+          "name": "PER-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "per-208",
+          "kind": "bathroom",
+          "name": "PER-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "per-301",
+          "kind": "room",
+          "name": "PER-301 Performing Arts Office",
+          "level": 3
+        },
+        {
+          "id": "per-302",
+          "kind": "room",
+          "name": "PER-302 Scenic Design Lab",
+          "level": 3
+        },
+        {
+          "id": "per-303",
+          "kind": "room",
+          "name": "PER-303 Music Practice Room",
+          "level": 3
+        },
+        {
+          "id": "per-304",
+          "kind": "room",
+          "name": "PER-304 Production Office",
+          "level": 3
+        },
+        {
+          "id": "per-305",
+          "kind": "room",
+          "name": "PER-305 Green Room",
+          "level": 3
+        },
+        {
+          "id": "per-306",
+          "kind": "room",
+          "name": "PER-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "per-307",
+          "kind": "bathroom",
+          "name": "PER-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "per-308",
+          "kind": "bathroom",
+          "name": "PER-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "ath",
+      "name": "Athletics Center",
+      "type": "modern",
+      "rotation": 0,
+      "x": 1050,
+      "y": 300,
+      "width": 96,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "ath-101",
+          "kind": "room",
+          "name": "ATH-101 Athletics and Recreation Office",
+          "level": 1
+        },
+        {
+          "id": "ath-102",
+          "kind": "room",
+          "name": "ATH-102 Fitness Studio",
+          "level": 1
+        },
+        {
+          "id": "ath-103",
+          "kind": "room",
+          "name": "ATH-103 Training Room",
+          "level": 1
+        },
+        {
+          "id": "ath-104",
+          "kind": "room",
+          "name": "ATH-104 Coaching Office",
+          "level": 1
+        },
+        {
+          "id": "ath-105",
+          "kind": "room",
+          "name": "ATH-105 Sports Medicine Room",
+          "level": 1
+        },
+        {
+          "id": "ath-106",
+          "kind": "room",
+          "name": "ATH-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "ath-107",
+          "kind": "bathroom",
+          "name": "ATH-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "ath-108",
+          "kind": "bathroom",
+          "name": "ATH-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "ath-109",
+          "kind": "bathroom",
+          "name": "ATH-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "ath-110",
+          "kind": "stall",
+          "name": "ATH-110 Sports Equipment Stall",
+          "level": 1,
+          "stallType": "Sports Equipment",
+          "frontage": 50
+        },
+        {
+          "id": "ath-201",
+          "kind": "room",
+          "name": "ATH-201 Athletics and Recreation Office",
+          "level": 2
+        },
+        {
+          "id": "ath-202",
+          "kind": "room",
+          "name": "ATH-202 Coaching Office",
+          "level": 2
+        },
+        {
+          "id": "ath-203",
+          "kind": "room",
+          "name": "ATH-203 Sports Medicine Room",
+          "level": 2
+        },
+        {
+          "id": "ath-204",
+          "kind": "room",
+          "name": "ATH-204 Indoor Court",
+          "level": 2
+        },
+        {
+          "id": "ath-205",
+          "kind": "room",
+          "name": "ATH-205 Team Meeting Room",
+          "level": 2
+        },
+        {
+          "id": "ath-206",
+          "kind": "room",
+          "name": "ATH-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "ath-207",
+          "kind": "bathroom",
+          "name": "ATH-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "ath-208",
+          "kind": "bathroom",
+          "name": "ATH-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "din",
+      "name": "Dining Hall",
+      "type": "modern",
+      "rotation": 0,
+      "x": 0,
+      "y": 450,
+      "width": 88,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "din-101",
+          "kind": "room",
+          "name": "DIN-101 Dining Services Office",
+          "level": 1
+        },
+        {
+          "id": "din-102",
+          "kind": "room",
+          "name": "DIN-102 Main Dining Room",
+          "level": 1
+        },
+        {
+          "id": "din-103",
+          "kind": "room",
+          "name": "DIN-103 Teaching Kitchen",
+          "level": 1
+        },
+        {
+          "id": "din-104",
+          "kind": "room",
+          "name": "DIN-104 Catering Office",
+          "level": 1
+        },
+        {
+          "id": "din-105",
+          "kind": "room",
+          "name": "DIN-105 Food Service Prep",
+          "level": 1
+        },
+        {
+          "id": "din-106",
+          "kind": "room",
+          "name": "DIN-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "din-107",
+          "kind": "bathroom",
+          "name": "DIN-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "din-108",
+          "kind": "bathroom",
+          "name": "DIN-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "din-109",
+          "kind": "bathroom",
+          "name": "DIN-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "din-110",
+          "kind": "stall",
+          "name": "DIN-110 Food Stall",
+          "level": 1,
+          "stallType": "Food",
+          "frontage": 50
+        },
+        {
+          "id": "din-201",
+          "kind": "room",
+          "name": "DIN-201 Dining Services Office",
+          "level": 2
+        },
+        {
+          "id": "din-202",
+          "kind": "room",
+          "name": "DIN-202 Catering Office",
+          "level": 2
+        },
+        {
+          "id": "din-203",
+          "kind": "room",
+          "name": "DIN-203 Food Service Prep",
+          "level": 2
+        },
+        {
+          "id": "din-204",
+          "kind": "room",
+          "name": "DIN-204 Nutrition Room",
+          "level": 2
+        },
+        {
+          "id": "din-205",
+          "kind": "room",
+          "name": "DIN-205 Staff Dining Room",
+          "level": 2
+        },
+        {
+          "id": "din-206",
+          "kind": "room",
+          "name": "DIN-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "din-207",
+          "kind": "bathroom",
+          "name": "DIN-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "din-208",
+          "kind": "bathroom",
+          "name": "DIN-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "eas",
+      "name": "East Residence",
+      "type": "modern",
+      "rotation": 0,
+      "x": 150,
+      "y": 450,
+      "width": 92,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        },
+        {
+          "level": 4,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "eas-101",
+          "kind": "room",
+          "name": "EAS-101 East Residence Life Office",
+          "level": 1
+        },
+        {
+          "id": "eas-102",
+          "kind": "room",
+          "name": "EAS-102 Residence Reception",
+          "level": 1
+        },
+        {
+          "id": "eas-103",
+          "kind": "room",
+          "name": "EAS-103 Resident Adviser Office",
+          "level": 1
+        },
+        {
+          "id": "eas-104",
+          "kind": "room",
+          "name": "EAS-104 Quiet Study Lounge",
+          "level": 1
+        },
+        {
+          "id": "eas-105",
+          "kind": "room",
+          "name": "EAS-105 Community Kitchen",
+          "level": 1
+        },
+        {
+          "id": "eas-106",
+          "kind": "room",
+          "name": "EAS-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "eas-107",
+          "kind": "bathroom",
+          "name": "EAS-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eas-108",
+          "kind": "bathroom",
+          "name": "EAS-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eas-109",
+          "kind": "bathroom",
+          "name": "EAS-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "eas-110",
+          "kind": "stall",
+          "name": "EAS-110 Laundry Stall",
+          "level": 1,
+          "stallType": "Laundry",
+          "frontage": 50
+        },
+        {
+          "id": "eas-201",
+          "kind": "room",
+          "name": "EAS-201 East Residence Life Office",
+          "level": 2
+        },
+        {
+          "id": "eas-202",
+          "kind": "room",
+          "name": "EAS-202 Quiet Study Lounge",
+          "level": 2
+        },
+        {
+          "id": "eas-203",
+          "kind": "room",
+          "name": "EAS-203 Community Kitchen",
+          "level": 2
+        },
+        {
+          "id": "eas-204",
+          "kind": "room",
+          "name": "EAS-204 Laundry Room",
+          "level": 2
+        },
+        {
+          "id": "eas-205",
+          "kind": "room",
+          "name": "EAS-205 Resident Meeting Room",
+          "level": 2
+        },
+        {
+          "id": "eas-206",
+          "kind": "room",
+          "name": "EAS-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "eas-207",
+          "kind": "bathroom",
+          "name": "EAS-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eas-208",
+          "kind": "bathroom",
+          "name": "EAS-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eas-301",
+          "kind": "room",
+          "name": "EAS-301 East Residence Life Office",
+          "level": 3
+        },
+        {
+          "id": "eas-302",
+          "kind": "room",
+          "name": "EAS-302 Laundry Room",
+          "level": 3
+        },
+        {
+          "id": "eas-303",
+          "kind": "room",
+          "name": "EAS-303 Resident Meeting Room",
+          "level": 3
+        },
+        {
+          "id": "eas-304",
+          "kind": "room",
+          "name": "EAS-304 Mail Room",
+          "level": 3
+        },
+        {
+          "id": "eas-305",
+          "kind": "room",
+          "name": "EAS-305 Recreation Lounge",
+          "level": 3
+        },
+        {
+          "id": "eas-306",
+          "kind": "room",
+          "name": "EAS-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "eas-307",
+          "kind": "bathroom",
+          "name": "EAS-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eas-308",
+          "kind": "bathroom",
+          "name": "EAS-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eas-401",
+          "kind": "room",
+          "name": "EAS-401 East Residence Life Office",
+          "level": 4
+        },
+        {
+          "id": "eas-402",
+          "kind": "room",
+          "name": "EAS-402 Mail Room",
+          "level": 4
+        },
+        {
+          "id": "eas-403",
+          "kind": "room",
+          "name": "EAS-403 Recreation Lounge",
+          "level": 4
+        },
+        {
+          "id": "eas-404",
+          "kind": "room",
+          "name": "EAS-404 Residence Reception",
+          "level": 4
+        },
+        {
+          "id": "eas-405",
+          "kind": "room",
+          "name": "EAS-405 Resident Adviser Office",
+          "level": 4
+        },
+        {
+          "id": "eas-406",
+          "kind": "room",
+          "name": "EAS-406 Faculty and Staff Workroom",
+          "level": 4
+        },
+        {
+          "id": "eas-407",
+          "kind": "bathroom",
+          "name": "EAS-407 Male Comfort Room",
+          "level": 4,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "eas-408",
+          "kind": "bathroom",
+          "name": "EAS-408 Female Comfort Room",
+          "level": 4,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "wes",
+      "name": "West Residence",
+      "type": "modern",
+      "rotation": 0,
+      "x": 300,
+      "y": 450,
+      "width": 96,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        },
+        {
+          "level": 4,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "wes-101",
+          "kind": "room",
+          "name": "WES-101 West Residence Life Office",
+          "level": 1
+        },
+        {
+          "id": "wes-102",
+          "kind": "room",
+          "name": "WES-102 Residence Reception",
+          "level": 1
+        },
+        {
+          "id": "wes-103",
+          "kind": "room",
+          "name": "WES-103 Resident Adviser Office",
+          "level": 1
+        },
+        {
+          "id": "wes-104",
+          "kind": "room",
+          "name": "WES-104 Quiet Study Lounge",
+          "level": 1
+        },
+        {
+          "id": "wes-105",
+          "kind": "room",
+          "name": "WES-105 Community Kitchen",
+          "level": 1
+        },
+        {
+          "id": "wes-106",
+          "kind": "room",
+          "name": "WES-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "wes-107",
+          "kind": "bathroom",
+          "name": "WES-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "wes-108",
+          "kind": "bathroom",
+          "name": "WES-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "wes-109",
+          "kind": "bathroom",
+          "name": "WES-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "wes-110",
+          "kind": "stall",
+          "name": "WES-110 Laundry Stall",
+          "level": 1,
+          "stallType": "Laundry",
+          "frontage": 50
+        },
+        {
+          "id": "wes-201",
+          "kind": "room",
+          "name": "WES-201 West Residence Life Office",
+          "level": 2
+        },
+        {
+          "id": "wes-202",
+          "kind": "room",
+          "name": "WES-202 Quiet Study Lounge",
+          "level": 2
+        },
+        {
+          "id": "wes-203",
+          "kind": "room",
+          "name": "WES-203 Community Kitchen",
+          "level": 2
+        },
+        {
+          "id": "wes-204",
+          "kind": "room",
+          "name": "WES-204 Laundry Room",
+          "level": 2
+        },
+        {
+          "id": "wes-205",
+          "kind": "room",
+          "name": "WES-205 Resident Meeting Room",
+          "level": 2
+        },
+        {
+          "id": "wes-206",
+          "kind": "room",
+          "name": "WES-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "wes-207",
+          "kind": "bathroom",
+          "name": "WES-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "wes-208",
+          "kind": "bathroom",
+          "name": "WES-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "wes-301",
+          "kind": "room",
+          "name": "WES-301 West Residence Life Office",
+          "level": 3
+        },
+        {
+          "id": "wes-302",
+          "kind": "room",
+          "name": "WES-302 Laundry Room",
+          "level": 3
+        },
+        {
+          "id": "wes-303",
+          "kind": "room",
+          "name": "WES-303 Resident Meeting Room",
+          "level": 3
+        },
+        {
+          "id": "wes-304",
+          "kind": "room",
+          "name": "WES-304 Mail Room",
+          "level": 3
+        },
+        {
+          "id": "wes-305",
+          "kind": "room",
+          "name": "WES-305 Recreation Lounge",
+          "level": 3
+        },
+        {
+          "id": "wes-306",
+          "kind": "room",
+          "name": "WES-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "wes-307",
+          "kind": "bathroom",
+          "name": "WES-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "wes-308",
+          "kind": "bathroom",
+          "name": "WES-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "wes-401",
+          "kind": "room",
+          "name": "WES-401 West Residence Life Office",
+          "level": 4
+        },
+        {
+          "id": "wes-402",
+          "kind": "room",
+          "name": "WES-402 Mail Room",
+          "level": 4
+        },
+        {
+          "id": "wes-403",
+          "kind": "room",
+          "name": "WES-403 Recreation Lounge",
+          "level": 4
+        },
+        {
+          "id": "wes-404",
+          "kind": "room",
+          "name": "WES-404 Residence Reception",
+          "level": 4
+        },
+        {
+          "id": "wes-405",
+          "kind": "room",
+          "name": "WES-405 Resident Adviser Office",
+          "level": 4
+        },
+        {
+          "id": "wes-406",
+          "kind": "room",
+          "name": "WES-406 Faculty and Staff Workroom",
+          "level": 4
+        },
+        {
+          "id": "wes-407",
+          "kind": "bathroom",
+          "name": "WES-407 Male Comfort Room",
+          "level": 4,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "wes-408",
+          "kind": "bathroom",
+          "name": "WES-408 Female Comfort Room",
+          "level": 4,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "lrc",
+      "name": "Learning Center",
+      "type": "modern",
+      "rotation": 0,
+      "x": 450,
+      "y": 450,
+      "width": 88,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "lrc-101",
+          "kind": "room",
+          "name": "LRC-101 Learning Resources Office",
+          "level": 1
+        },
+        {
+          "id": "lrc-102",
+          "kind": "room",
+          "name": "LRC-102 Learning Help Desk",
+          "level": 1
+        },
+        {
+          "id": "lrc-103",
+          "kind": "room",
+          "name": "LRC-103 Tutoring Center",
+          "level": 1
+        },
+        {
+          "id": "lrc-104",
+          "kind": "room",
+          "name": "LRC-104 Media Checkout",
+          "level": 1
+        },
+        {
+          "id": "lrc-105",
+          "kind": "room",
+          "name": "LRC-105 Instruction Lab",
+          "level": 1
+        },
+        {
+          "id": "lrc-106",
+          "kind": "room",
+          "name": "LRC-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "lrc-107",
+          "kind": "bathroom",
+          "name": "LRC-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lrc-108",
+          "kind": "bathroom",
+          "name": "LRC-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lrc-109",
+          "kind": "bathroom",
+          "name": "LRC-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "lrc-110",
+          "kind": "stall",
+          "name": "LRC-110 Printing Stall",
+          "level": 1,
+          "stallType": "Printing",
+          "frontage": 50
+        },
+        {
+          "id": "lrc-201",
+          "kind": "room",
+          "name": "LRC-201 Learning Resources Office",
+          "level": 2
+        },
+        {
+          "id": "lrc-202",
+          "kind": "room",
+          "name": "LRC-202 Media Checkout",
+          "level": 2
+        },
+        {
+          "id": "lrc-203",
+          "kind": "room",
+          "name": "LRC-203 Instruction Lab",
+          "level": 2
+        },
+        {
+          "id": "lrc-204",
+          "kind": "room",
+          "name": "LRC-204 Resource Room",
+          "level": 2
+        },
+        {
+          "id": "lrc-205",
+          "kind": "room",
+          "name": "LRC-205 Study Commons",
+          "level": 2
+        },
+        {
+          "id": "lrc-206",
+          "kind": "room",
+          "name": "LRC-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "lrc-207",
+          "kind": "bathroom",
+          "name": "LRC-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lrc-208",
+          "kind": "bathroom",
+          "name": "LRC-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lrc-301",
+          "kind": "room",
+          "name": "LRC-301 Learning Resources Office",
+          "level": 3
+        },
+        {
+          "id": "lrc-302",
+          "kind": "room",
+          "name": "LRC-302 Resource Room",
+          "level": 3
+        },
+        {
+          "id": "lrc-303",
+          "kind": "room",
+          "name": "LRC-303 Study Commons",
+          "level": 3
+        },
+        {
+          "id": "lrc-304",
+          "kind": "room",
+          "name": "LRC-304 Accessibility Lab",
+          "level": 3
+        },
+        {
+          "id": "lrc-305",
+          "kind": "room",
+          "name": "LRC-305 Workshop Classroom",
+          "level": 3
+        },
+        {
+          "id": "lrc-306",
+          "kind": "room",
+          "name": "LRC-306 Faculty and Staff Workroom",
+          "level": 3
+        },
+        {
+          "id": "lrc-307",
+          "kind": "bathroom",
+          "name": "LRC-307 Male Comfort Room",
+          "level": 3,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "lrc-308",
+          "kind": "bathroom",
+          "name": "LRC-308 Female Comfort Room",
+          "level": 3,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "ssa",
+      "name": "Student Services",
+      "type": "campus",
+      "rotation": 0,
+      "x": 600,
+      "y": 450,
+      "width": 92,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "ssa-101",
+          "kind": "room",
+          "name": "SSA-101 Student Services Office",
+          "level": 1
+        },
+        {
+          "id": "ssa-102",
+          "kind": "room",
+          "name": "SSA-102 Guidance Office",
+          "level": 1
+        },
+        {
+          "id": "ssa-103",
+          "kind": "room",
+          "name": "SSA-103 Scholarship Desk",
+          "level": 1
+        },
+        {
+          "id": "ssa-104",
+          "kind": "room",
+          "name": "SSA-104 Student Records Office",
+          "level": 1
+        },
+        {
+          "id": "ssa-105",
+          "kind": "room",
+          "name": "SSA-105 Accessibility Services",
+          "level": 1
+        },
+        {
+          "id": "ssa-106",
+          "kind": "room",
+          "name": "SSA-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "ssa-107",
+          "kind": "bathroom",
+          "name": "SSA-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "ssa-108",
+          "kind": "bathroom",
+          "name": "SSA-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "ssa-109",
+          "kind": "bathroom",
+          "name": "SSA-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "ssa-110",
+          "kind": "stall",
+          "name": "SSA-110 Student Supplies Stall",
+          "level": 1,
+          "stallType": "Student Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "ssa-201",
+          "kind": "room",
+          "name": "SSA-201 Student Services Office",
+          "level": 2
+        },
+        {
+          "id": "ssa-202",
+          "kind": "room",
+          "name": "SSA-202 Student Records Office",
+          "level": 2
+        },
+        {
+          "id": "ssa-203",
+          "kind": "room",
+          "name": "SSA-203 Accessibility Services",
+          "level": 2
+        },
+        {
+          "id": "ssa-204",
+          "kind": "room",
+          "name": "SSA-204 Peer Support Room",
+          "level": 2
+        },
+        {
+          "id": "ssa-205",
+          "kind": "room",
+          "name": "SSA-205 Student Organization Office",
+          "level": 2
+        },
+        {
+          "id": "ssa-206",
+          "kind": "room",
+          "name": "SSA-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "ssa-207",
+          "kind": "bathroom",
+          "name": "SSA-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "ssa-208",
+          "kind": "bathroom",
+          "name": "SSA-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "cal",
+      "name": "Career Center",
+      "type": "modern",
+      "rotation": 0,
+      "x": 750,
+      "y": 450,
+      "width": 96,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "cal-101",
+          "kind": "room",
+          "name": "CAL-101 Career Services Office",
+          "level": 1
+        },
+        {
+          "id": "cal-102",
+          "kind": "room",
+          "name": "CAL-102 Career Advising Office",
+          "level": 1
+        },
+        {
+          "id": "cal-103",
+          "kind": "room",
+          "name": "CAL-103 Interview Practice Room",
+          "level": 1
+        },
+        {
+          "id": "cal-104",
+          "kind": "room",
+          "name": "CAL-104 Resume Lab",
+          "level": 1
+        },
+        {
+          "id": "cal-105",
+          "kind": "room",
+          "name": "CAL-105 Employer Meeting Room",
+          "level": 1
+        },
+        {
+          "id": "cal-106",
+          "kind": "room",
+          "name": "CAL-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "cal-107",
+          "kind": "bathroom",
+          "name": "CAL-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "cal-108",
+          "kind": "bathroom",
+          "name": "CAL-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "cal-109",
+          "kind": "bathroom",
+          "name": "CAL-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "cal-110",
+          "kind": "stall",
+          "name": "CAL-110 Career Publications Stall",
+          "level": 1,
+          "stallType": "Career Publications",
+          "frontage": 50
+        },
+        {
+          "id": "cal-201",
+          "kind": "room",
+          "name": "CAL-201 Career Services Office",
+          "level": 2
+        },
+        {
+          "id": "cal-202",
+          "kind": "room",
+          "name": "CAL-202 Resume Lab",
+          "level": 2
+        },
+        {
+          "id": "cal-203",
+          "kind": "room",
+          "name": "CAL-203 Employer Meeting Room",
+          "level": 2
+        },
+        {
+          "id": "cal-204",
+          "kind": "room",
+          "name": "CAL-204 Alumni Relations Office",
+          "level": 2
+        },
+        {
+          "id": "cal-205",
+          "kind": "room",
+          "name": "CAL-205 Job Search Studio",
+          "level": 2
+        },
+        {
+          "id": "cal-206",
+          "kind": "room",
+          "name": "CAL-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "cal-207",
+          "kind": "bathroom",
+          "name": "CAL-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "cal-208",
+          "kind": "bathroom",
+          "name": "CAL-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "sec",
+      "name": "Safety Center",
+      "type": "campus",
+      "rotation": 0,
+      "x": 900,
+      "y": 450,
+      "width": 88,
+      "depth": 48,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "sec-101",
+          "kind": "room",
+          "name": "SEC-101 Campus Safety Office",
+          "level": 1
+        },
+        {
+          "id": "sec-102",
+          "kind": "room",
+          "name": "SEC-102 Security Desk",
+          "level": 1
+        },
+        {
+          "id": "sec-103",
+          "kind": "room",
+          "name": "SEC-103 Emergency Coordination Room",
+          "level": 1
+        },
+        {
+          "id": "sec-104",
+          "kind": "room",
+          "name": "SEC-104 First Aid Room",
+          "level": 1
+        },
+        {
+          "id": "sec-105",
+          "kind": "room",
+          "name": "SEC-105 Incident Review Office",
+          "level": 1
+        },
+        {
+          "id": "sec-106",
+          "kind": "room",
+          "name": "SEC-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "sec-107",
+          "kind": "bathroom",
+          "name": "SEC-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "sec-108",
+          "kind": "bathroom",
+          "name": "SEC-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "sec-109",
+          "kind": "bathroom",
+          "name": "SEC-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "sec-110",
+          "kind": "stall",
+          "name": "SEC-110 Safety Supplies Stall",
+          "level": 1,
+          "stallType": "Safety Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "sec-201",
+          "kind": "room",
+          "name": "SEC-201 Campus Safety Office",
+          "level": 2
+        },
+        {
+          "id": "sec-202",
+          "kind": "room",
+          "name": "SEC-202 First Aid Room",
+          "level": 2
+        },
+        {
+          "id": "sec-203",
+          "kind": "room",
+          "name": "SEC-203 Incident Review Office",
+          "level": 2
+        },
+        {
+          "id": "sec-204",
+          "kind": "room",
+          "name": "SEC-204 Training Room",
+          "level": 2
+        },
+        {
+          "id": "sec-205",
+          "kind": "room",
+          "name": "SEC-205 Communications Room",
+          "level": 2
+        },
+        {
+          "id": "sec-206",
+          "kind": "room",
+          "name": "SEC-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "sec-207",
+          "kind": "bathroom",
+          "name": "SEC-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "sec-208",
+          "kind": "bathroom",
+          "name": "SEC-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        }
+      ]
+    },
+    {
+      "id": "fac",
+      "name": "Facilities Center",
+      "type": "modern",
+      "rotation": 0,
+      "x": 1050,
+      "y": 450,
+      "width": 92,
+      "depth": 52,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 4
+        },
+        {
+          "level": 2,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "fac-101",
+          "kind": "room",
+          "name": "FAC-101 Facilities Management Office",
+          "level": 1
+        },
+        {
+          "id": "fac-102",
+          "kind": "room",
+          "name": "FAC-102 Maintenance Dispatch",
+          "level": 1
+        },
+        {
+          "id": "fac-103",
+          "kind": "room",
+          "name": "FAC-103 Electrical Workshop",
+          "level": 1
+        },
+        {
+          "id": "fac-104",
+          "kind": "room",
+          "name": "FAC-104 Plumbing Workshop",
+          "level": 1
+        },
+        {
+          "id": "fac-105",
+          "kind": "room",
+          "name": "FAC-105 Facilities Office",
+          "level": 1
+        },
+        {
+          "id": "fac-106",
+          "kind": "room",
+          "name": "FAC-106 Faculty and Staff Workroom",
+          "level": 1
+        },
+        {
+          "id": "fac-107",
+          "kind": "bathroom",
+          "name": "FAC-107 Male Comfort Room",
+          "level": 1,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "fac-108",
+          "kind": "bathroom",
+          "name": "FAC-108 Female Comfort Room",
+          "level": 1,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "fac-109",
+          "kind": "bathroom",
+          "name": "FAC-109 Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "fac-110",
+          "kind": "stall",
+          "name": "FAC-110 Maintenance Supplies Stall",
+          "level": 1,
+          "stallType": "Maintenance Supplies",
+          "frontage": 50
+        },
+        {
+          "id": "fac-201",
+          "kind": "room",
+          "name": "FAC-201 Facilities Management Office",
+          "level": 2
+        },
+        {
+          "id": "fac-202",
+          "kind": "room",
+          "name": "FAC-202 Plumbing Workshop",
+          "level": 2
+        },
+        {
+          "id": "fac-203",
+          "kind": "room",
+          "name": "FAC-203 Facilities Office",
+          "level": 2
+        },
+        {
+          "id": "fac-204",
+          "kind": "room",
+          "name": "FAC-204 Equipment Store",
+          "level": 2
+        },
+        {
+          "id": "fac-205",
+          "kind": "room",
+          "name": "FAC-205 Repair Bay",
+          "level": 2
+        },
+        {
+          "id": "fac-206",
+          "kind": "room",
+          "name": "FAC-206 Faculty and Staff Workroom",
+          "level": 2
+        },
+        {
+          "id": "fac-207",
+          "kind": "bathroom",
+          "name": "FAC-207 Male Comfort Room",
+          "level": 2,
+          "bathroomType": "male",
+          "bathroomAccess": "student"
+        },
+        {
+          "id": "fac-208",
+          "kind": "bathroom",
+          "name": "FAC-208 Female Comfort Room",
+          "level": 2,
+          "bathroomType": "female",
+          "bathroomAccess": "student"
         }
       ]
     }
   ],
-  "structures": [],
+  "structures": [
+    {
+      "id": "central-pavilion",
+      "name": "Central Pavilion",
+      "type": "square-pavilion",
+      "x": 336,
+      "y": 66,
+      "destination": true,
+      "label": "Central Pavilion",
+      "width": 24,
+      "depth": 24,
+      "roofOverhang": 2.5,
+      "wallThickness": 2,
+      "wallHeight": 2.8,
+      "openings": [
+        "north",
+        "south"
+      ],
+      "openingWidth": 9,
+      "roof": "pyramid",
+      "roofHeight": 8,
+      "postSize": 2,
+      "postHeight": 9
+    }
+  ],
   "areas": [
     {
-      "id": "quad",
-      "name": "Garden Quad",
-      "x": 0,
-      "y": 110,
-      "width": 86,
-      "depth": 48
+      "id": "area-1",
+      "name": "Central Quad",
+      "x": 300,
+      "y": 62,
+      "width": 100,
+      "depth": 34
+    },
+    {
+      "id": "area-2",
+      "name": "East Garden",
+      "x": 600,
+      "y": 62,
+      "width": 100,
+      "depth": 34
+    },
+    {
+      "id": "area-3",
+      "name": "Research Courtyard",
+      "x": 450,
+      "y": 212,
+      "width": 100,
+      "depth": 34
+    },
+    {
+      "id": "area-4",
+      "name": "Residence Green",
+      "x": 750,
+      "y": 362,
+      "width": 100,
+      "depth": 34
     }
   ],
   "roads": [
     {
-      "id": "road-main",
-      "x": -10,
-      "y": 70,
-      "width": 238,
+      "id": "road-row-1",
+      "x": -25,
+      "y": 103,
+      "width": 1260,
       "depth": 16
+    },
+    {
+      "id": "road-row-2",
+      "x": -25,
+      "y": 253,
+      "width": 1260,
+      "depth": 16
+    },
+    {
+      "id": "road-row-3",
+      "x": -25,
+      "y": 403,
+      "width": 1260,
+      "depth": 16
+    },
+    {
+      "id": "road-row-4",
+      "x": -25,
+      "y": 553,
+      "width": 1260,
+      "depth": 16
+    },
+    {
+      "id": "road-column-1",
+      "x": 111,
+      "y": -25,
+      "width": 16,
+      "depth": 555
+    },
+    {
+      "id": "road-column-2",
+      "x": 261,
+      "y": -25,
+      "width": 16,
+      "depth": 555
+    },
+    {
+      "id": "road-column-3",
+      "x": 411,
+      "y": -25,
+      "width": 16,
+      "depth": 555
+    },
+    {
+      "id": "road-column-4",
+      "x": 561,
+      "y": -25,
+      "width": 16,
+      "depth": 555
+    },
+    {
+      "id": "road-column-5",
+      "x": 711,
+      "y": -25,
+      "width": 16,
+      "depth": 555
+    },
+    {
+      "id": "road-column-6",
+      "x": 861,
+      "y": -25,
+      "width": 16,
+      "depth": 555
+    },
+    {
+      "id": "road-column-7",
+      "x": 1011,
+      "y": -25,
+      "width": 16,
+      "depth": 555
+    },
+    {
+      "id": "road-north",
+      "x": -25,
+      "y": -24,
+      "width": 1260,
+      "depth": 14
+    },
+    {
+      "id": "road-south",
+      "x": -25,
+      "y": 536,
+      "width": 1260,
+      "depth": 14
     }
   ],
   "trees": [
     {
-      "id": "tree-a",
-      "x": 14,
-      "y": 120,
+      "id": "tree-edge-1-1",
+      "x": -12,
+      "y": 45,
       "scale": 1,
       "rotation": 0
     },
     {
-      "id": "tree-b",
-      "x": 65,
-      "y": 142,
+      "id": "tree-edge-1-2",
+      "x": -12,
+      "y": 185,
       "scale": 1,
       "rotation": 0
     },
     {
-      "id": "tree-c",
-      "x": 210,
-      "y": 101,
+      "id": "tree-edge-1-3",
+      "x": -12,
+      "y": 325,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-edge-1-4",
+      "x": -12,
+      "y": 465,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-edge-2-1",
+      "x": 1250,
+      "y": 45,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-edge-2-2",
+      "x": 1250,
+      "y": 185,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-edge-2-3",
+      "x": 1250,
+      "y": 325,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-edge-2-4",
+      "x": 1250,
+      "y": 465,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-quad-1",
+      "x": 325,
+      "y": 78,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-quad-2",
+      "x": 625,
+      "y": 78,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-quad-3",
+      "x": 475,
+      "y": 228,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-quad-4",
+      "x": 775,
+      "y": 378,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-quad-5",
+      "x": 325,
+      "y": 378,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-quad-6",
+      "x": 925,
+      "y": 228,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-quad-7",
+      "x": 625,
+      "y": 378,
+      "scale": 1,
+      "rotation": 0
+    },
+    {
+      "id": "tree-quad-8",
+      "x": 475,
+      "y": 78,
       "scale": 1,
       "rotation": 0
     }
@@ -175,12 +7113,34 @@
   "gates": [],
   "props": [
     {
-      "id": "bench-a",
+      "id": "bench-1",
       "type": "bench",
-      "x": 40,
-      "y": 135,
+      "x": 312,
+      "y": 88,
       "rotation": 0,
-      "length": 18
+      "length": 20
+    },
+    {
+      "id": "bench-2",
+      "type": "bench",
+      "x": 370,
+      "y": 88,
+      "rotation": 0,
+      "length": 20
+    },
+    {
+      "id": "table-1",
+      "type": "roofed-table",
+      "x": 610,
+      "y": 78,
+      "rotation": 0
+    },
+    {
+      "id": "table-2",
+      "type": "roofed-table",
+      "x": 650,
+      "y": 78,
+      "rotation": 0
     }
   ]
 }
