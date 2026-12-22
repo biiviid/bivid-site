@@ -1,5 +1,5 @@
-# Campus Map Builder website
+# Campus Map Builder guide
 
-[Live editor](https://bivid.site/campus-map-builder/builder/) · [Interactive example](https://bivid.site/campus-map-builder/example/) · [Toolkit source](https://github.com/biiviid/campus-map-builder)
+[Builder source and instructions](https://github.com/biiviid/campus-map-builder) · [Fictional interactive example](https://bivid.site/campus-map-builder/example/)
 
-The public toolkit repository is the source of truth. The files in builder/ and example/ are deployed copies of builder/index.html and examples/{index.html,viewer.html,campus.scene.json} from that repository. When the toolkit is updated, copy those files here together. The license is included alongside them. The BulSU screenshots are illustrative only; the interactive example is fictional.
+Use the GitHub repository to fork or download the blank builder. The interactive example on this site uses a fictional campus scene. The BulSU Sarm map appears only in the guide screenshots.
